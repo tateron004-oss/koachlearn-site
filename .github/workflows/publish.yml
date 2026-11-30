@@ -1,14 +1,14 @@
 # Builds koachlearn.com as ONE site and publishes it on GitHub Pages:
 #   /            the Koach Learn website (front/), with the real courses on every category page (front/kl-courses.js)
 #   /courses     the full course list in 10 languages, and /courses/prices.html (from tateron004-oss/koachlearn-catalog, course data rebuilt from Koach Learn's own list)
-# Run by hand for now. When koachlearn.com points here, turn on the hourly refresh below (schedule) and the push trigger.
+# Runs on every push, every hour (fresh course data), and by hand.
 name: Build and publish koachlearn.com
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   - cron: "23 * * * *"
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
 permissions:
   contents: read
   pages: write
