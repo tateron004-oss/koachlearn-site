@@ -1,0 +1,43 @@
+# Builds koachlearn.com as ONE site and publishes it on GitHub Pages:
+#   /            the Koach Learn website (front/), with the real courses on every category page (front/kl-courses.js)
+#   /courses     the full course list in 10 languages, and /courses/prices.html (from tateron004-oss/koachlearn-catalog, course data rebuilt from Koach Learn's own list)
+# Run by hand for now. When koachlearn.com points here, turn on the hourly refresh below (schedule) and the push trigger.
+name: Build and publish koachlearn.com
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: "23 * * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tateron004-oss/koachlearn-catalog
+          path: catalog
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Course data from Koach Learn's public course list
+        run: node catalog/build/build-data.js
+      - name: Put the website and the course list together
+        run: node build/assemble.js front catalog/site dist
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,150 @@
+// Koach Learn's own additions to the koachlearn.com front website (owner, 30 Nov 2026: "nothing matters more than having the potential users see the courses").
+// The website itself is the one SanshTech built, unchanged; this script adds, on top of it:
+//   - on every category page (/categories/1 ... /categories/10): that topic's real courses, in any of the 10 languages, with "Start this course" and "Study with Kyro";
+//   - on the home and Catalog pages: a band that opens the full course list, and the prices;
+//   - "Courses" and "Prices" in the menu.
+// The courses come from the course catalogue (rebuilt every hour from Koach Learn's own course list), so new courses appear here by themselves.
+(() => {
+  const CATALOGUE = "/courses/"; // the course list lives on this same website, at koachlearn.com/courses
+  const SIGNIN = "https://www.dashboard.koachlearn.com";
+  const KYRO = "https://nexus-genesis-certified.onrender.com/";
+  const PAGE = 12;
+  // the website's 10 categories -> the course topics (Koach Learn category ids) they hold
+  const TOPICS = { 1: [9], 2: [10], 3: [14], 4: [43, 13], 5: [12], 6: [11, 13], 7: [16], 8: [17], 9: [15], 10: [23] };
+  const LANGS = () => window.KL_LANGS || [{ code: "en", name: "English" }];
+  const words = lang => (window.KL_TEXT && (window.KL_TEXT[lang] || window.KL_TEXT.en)) || {};
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+  const cache = {};
+  let state = { path: "", lang: store.get("kl-site-lang") || "en", shown: PAGE };
+
+  async function courses(lang) {
+    if (!cache[lang]) cache[lang] = fetch(`${CATALOGUE}data/${lang}.json`, { cache: "no-cache" }).then(r => (r.ok ? r.json() : [])).catch(() => []);
+    return cache[lang];
+  }
+  const catName = (id, lang) => (window.KL_CATS && window.KL_CATS[id] && (window.KL_CATS[id][lang] || window.KL_CATS[id].en)) || "";
+
+  // ---- styles (scoped to our own blocks) ----
+  const css = `
+  .klc{max-width:1200px;margin:24px auto 40px;padding:0 24px;font-family:inherit;color:#1d1d1f}
+  .klc h2{font-size:28px;font-weight:700;color:#c81e1e;margin:0 0 6px}
+  .klc .klc-sub{color:#5b5b66;margin:0 0 16px}
+  .klc .klc-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px}
+  .klc select{font:inherit;padding:10px 12px;border:1px solid #e7e1d4;border-radius:10px;background:#fff;min-height:44px}
+  .klc .klc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .klc .klc-card{display:flex;flex-direction:column;gap:8px;padding:16px;background:#fff;border:1px solid #e7e1d4;border-radius:14px}
+  .klc .klc-card h3{font-size:18px;line-height:1.35;margin:0}
+  .klc .klc-learn{font-size:14px;color:#5b5b66;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .klc .klc-learn b{color:#1d1d1f}
+  .klc .klc-act{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .klc .klc-go,.klc .klc-btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;border:0;cursor:pointer;font:inherit;font-weight:600}
+  .klc .klc-kyro{display:inline-block;padding:10px 16px;border-radius:10px;border:2px solid #c81e1e;color:#c81e1e;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box}
+  .klc .klc-more{text-align:center;margin:18px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .klc .klc-ghost{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid #1d1d1f;color:#1d1d1f;background:transparent;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;min-height:44px}
+  .klc-band{max-width:1200px;margin:24px auto;padding:22px 24px;background:#c81e1e;color:#fff;border-radius:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;box-sizing:border-box}
+  .klc-band strong{display:block;font-size:24px;line-height:1.3}
+  .klc-band span{opacity:.92}
+  .klc-band a{display:inline-block;padding:12px 18px;border-radius:10px;background:#fff;color:#c81e1e;font-weight:700;text-decoration:none;margin:4px 4px 4px 0}
+  .klc-band a.klc-alt{background:transparent;color:#fff;border:2px solid #fff}
+  @media (max-width:640px){.klc{padding:0 16px}.klc-band{margin:16px;width:auto}.klc .klc-grid{grid-template-columns:1fr}.klc h2{font-size:24px}}
+  `;
+  const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
+
+  // ---- where our blocks go: inside the page body, just above the website's footer ----
+  function mount(id) {
+    const root = document.getElementById("root");
+    const footer = root && root.querySelector("footer");
+    if (!footer) return null;
+    let box = document.getElementById(id);
+    if (!box) { box = document.createElement("div"); box.id = id; }
+    if (box.nextElementSibling !== footer || box.parentNode !== footer.parentNode) footer.parentNode.insertBefore(box, footer);
+    return box;
+  }
+  function unmount(id) { const el = document.getElementById(id); if (el) el.remove(); }
+
+  // ---- a category page: its courses ----
+  async function renderCategory(siteCat) {
+    const box = mount("klc-courses");
+    if (!box) return;
+    const lang = state.lang;
+    const W = words(lang);
+    const ids = TOPICS[siteCat] || [];
+    const list = (await courses(lang)).filter(c => (c.cats || [c.c]).some(id => ids.includes(id)));
+    if (state.path !== location.pathname || state.lang !== lang) return; // the page moved on while loading
+    const title = ids.map(id => catName(id, lang)).filter(Boolean).join(" · ");
+    const count = (W.count || "{n} courses").replace("{n}", list.length.toLocaleString(lang));
+    const shown = list.slice(0, state.shown);
+    box.className = "klc"; box.lang = lang; box.dir = (LANGS().find(l => l.code === lang) || {}).rtl ? "rtl" : "ltr";
+    box.innerHTML = `
+      <h2>${esc(title)}</h2>
+      <p class="klc-sub">${esc(count)}</p>
+      <div class="klc-bar"><label>${esc(W.change || "Language")} <select data-klc-lang>${LANGS().map(l => `<option value="${l.code}"${l.code === lang ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label></div>
+      <div class="klc-grid">${shown.map(c => `
+        <article class="klc-card">
+          <h3>${esc(c.n)}</h3>
+          ${c.s ? `<p class="klc-learn"><b>${esc(W.learn || "You will learn")}:</b> ${esc(c.s)}</p>` : ""}
+          <div class="klc-act"><a class="klc-go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(W.start || "Start this course")}</a>${c.g ? `<a class="klc-kyro" href="${KYRO}?study=${lang}:${encodeURIComponent(c.g)}" target="_blank" rel="noopener">${esc(W.study || "Study with Kyro")}</a>` : ""}</div>
+        </article>`).join("")}</div>
+      <div class="klc-more">
+        ${list.length > state.shown ? `<button type="button" class="klc-ghost" data-klc-more>${esc(W.more || "Show more")}</button>` : ""}
+        <a class="klc-ghost" href="${CATALOGUE}#lang=${lang}&cat=${ids[0]}" >${esc(allCourses(lang))}</a>
+        <a class="klc-ghost" href="${CATALOGUE}prices.html#lang=${lang}" target="_blank" rel="noopener">${esc(pricesWord(lang))}</a>
+      </div>`;
+  }
+  const allCourses = lang => ({ en: "See every course", es: "Ver todos los cursos", fr: "Voir tous les cours", ar: "عرض كل الدورات", sw: "Tazama kozi zote", ha: "Duba duk kwasa-kwasai", am: "ሁሉንም ኮርሶች ይመልከቱ", yo: "Wo gbogbo ẹ̀kọ́", ig: "Lee ọmụmụ ihe niile", pt: "Ver todos os cursos" }[lang] || "See every course");
+  const pricesWord = lang => (window.KL_PRICE_TEXT && window.KL_PRICE_TEXT[lang] && window.KL_PRICE_TEXT[lang].nav) || "Prices";
+
+  // ---- home and Catalog: a band that opens the full course list ----
+  function renderBand() {
+    const box = mount("klc-band");
+    if (!box) return;
+    box.className = "klc-band";
+    box.innerHTML = `<div><strong>Browse every Koach Learn course</strong><span>Over 6,000 courses in 10 languages, each with Kyro, a tutor who talks with you in your language.</span></div>
+      <div><a href="${CATALOGUE}" target="_blank" rel="noopener">See the courses</a><a class="klc-alt" href="${CATALOGUE}prices.html" target="_blank" rel="noopener">Prices</a></div>`;
+  }
+
+  // ---- the menu: "Courses" and "Prices" next to the website's own links ----
+  // Both menus: the wide-screen one (a list) and the phone one (links in a column, shown when the menu button is tapped).
+  function renderMenu() {
+    for (const catalog of [...document.querySelectorAll("#root a")].filter(a => a.textContent.trim() === "Catalog")) {
+      const model = catalog.closest("li") || catalog; // the item copied for each new link: the list item, or the link itself in the phone menu
+      const holder = model.parentElement;
+      if (!holder || holder.querySelector("[data-klc-nav]")) continue;
+      let after = model;
+      for (const [label, href] of [["Courses", CATALOGUE], ["Prices", `${CATALOGUE}prices.html`]]) {
+        const item = model.cloneNode(true);
+        item.setAttribute("data-klc-nav", "");
+        const a = item.tagName === "A" ? item : item.querySelector("a");
+        a.textContent = label; a.href = href; a.removeAttribute("target");
+        a.removeAttribute("aria-current");
+        a.className = a.className.replace(/(^|\s)(border-\S*red\S*|text-red\S*|active)(?=\s|$)/g, " ");
+        holder.insertBefore(item, after.nextSibling); after = item; // (in order: Courses, then Prices, right after Catalog)
+      }
+    }
+  }
+
+  // ---- follow the website's page changes (it changes pages without reloading) ----
+  function route() {
+    const path = location.pathname;
+    renderMenu();
+    if (path !== state.path) { state.path = path; state.shown = PAGE; }
+    const m = /^\/categories\/(\d+)\/?$/.exec(path);
+    if (m) { unmount("klc-band"); renderCategory(Number(m[1])); return; }
+    unmount("klc-courses");
+    if (path === "/" || path === "/catalog" || path === "/catalog/") renderBand(); else unmount("klc-band");
+  }
+  document.addEventListener("change", e => {
+    const sel = e.target.closest && e.target.closest("[data-klc-lang]");
+    if (sel) { state.lang = sel.value; state.shown = PAGE; store.set("kl-site-lang", state.lang); route(); }
+  });
+  document.addEventListener("click", e => {
+    if (e.target.closest && e.target.closest("[data-klc-more]")) { state.shown += PAGE; route(); }
+  });
+  let last = "";
+  setInterval(() => {
+    // (the page, whether the footer is there yet, whether our block is still in place, and whether a menu opened since: the phone menu draws its links only when tapped)
+    const catalogLinks = [...document.querySelectorAll("#root a")].filter(a => a.textContent.trim() === "Catalog").length;
+    const key = location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + catalogLinks + "|" + document.querySelectorAll("[data-klc-nav]").length;
+    if (key !== last) { last = key; route(); }
+  }, 400);
+})();
