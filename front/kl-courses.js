@@ -46,6 +46,14 @@
   .klc-band span{opacity:.92}
   .klc-band a{display:inline-block;padding:12px 18px;border-radius:10px;background:#fff;color:#c81e1e;font-weight:700;text-decoration:none;margin:4px 4px 4px 0}
   .klc-band a.klc-alt{background:transparent;color:#fff;border:2px solid #fff}
+  .klc-video{max-width:1000px;margin:8px auto 48px;padding:0 24px;text-align:center;box-sizing:border-box}
+  .klc-video h2{font-size:34px;font-weight:700;color:#c81e1e;margin:0 0 8px}
+  .klc-video p{color:#5b5b66;font-size:18px;margin:0 0 20px}
+  .klc-video video{display:block;width:100%;aspect-ratio:16/9;background:#1f4d36;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+  .klc-video-act{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .klc-video-act a{display:inline-block;padding:12px 20px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box}
+  .klc-video-act a.klc-alt{background:transparent;color:#c81e1e;border:2px solid #c81e1e}
+  @media (max-width:640px){.klc-video{padding:0 16px;margin-bottom:32px}.klc-video h2{font-size:26px}.klc-video p{font-size:16px}.klc-video video{border-radius:12px}}
   @media (max-width:640px){.klc{padding:0 16px}.klc-band{margin:16px;width:auto}.klc .klc-grid{grid-template-columns:1fr}.klc h2{font-size:24px}}
   `;
   const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
@@ -99,9 +107,38 @@
     const box = mount("klc-band");
     if (!box) return;
     box.className = "klc-band";
-    box.innerHTML = `<div><strong>Browse every Koach Learn course</strong><span>Over 6,000 courses in 10 languages, each with Kyro, a tutor who talks with you in your language.</span></div>
+    box.innerHTML = `<div><strong>Browse every Koach Learn course</strong><span>332 courses, each in 10 languages (over 3,300 in all), each with Kyro, a tutor who talks with you in your language.</span></div>
       <div><a href="${CATALOGUE}" target="_blank" rel="noopener">See the courses</a><a class="klc-alt" href="${CATALOGUE}prices.html" target="_blank" rel="noopener">Prices</a></div>`;
   }
+
+  // ---- home: the Koach Learn video, right under the opening section ----
+  function renderVideo() {
+    const hero = document.querySelector("#root .homepage-body > header");
+    if (!hero) return;
+    if (document.getElementById("klc-video")) { if (hero.nextElementSibling && hero.nextElementSibling.id === "klc-video") return; unmount("klc-video"); }
+    const box = document.createElement("section");
+    box.id = "klc-video"; box.className = "klc-video";
+    box.innerHTML = `<h2>Learn the play. Win the game.</h2>
+      <p>See how Koach Learn works: a real skill, in your own language, one step at a time with Kyro.</p>
+      <video controls playsinline preload="none" poster="/media/koachlearn-intro-poster.jpg" aria-label="Koach Learn introduction video, 66 seconds">
+        <source src="/media/koachlearn-intro.mp4" type="video/mp4"></video>
+      <div class="klc-video-act"><a href="${CATALOGUE}">See the courses</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">Talk with Kyro</a></div>`;
+    hero.parentNode.insertBefore(box, hero.nextSibling);
+    fitVideo();
+  }
+  // the website's next block (the red cards) is pulled up to overlap whatever is above it; leave it room so it never covers the video
+  function fitVideo() {
+    const box = document.getElementById("klc-video");
+    const next = box && box.nextElementSibling;
+    if (!next) return;
+    box.style.marginBottom = "0px";
+    const bottom = box.getBoundingClientRect().bottom;
+    let top = next.getBoundingClientRect().top;
+    for (const el of next.querySelectorAll("*")) { const t = el.getBoundingClientRect().top; if (t < top && el.getBoundingClientRect().height > 0) top = t; }
+    box.style.marginBottom = Math.max(48, Math.ceil(bottom - top) + 40) + "px";
+  }
+  window.addEventListener("resize", () => fitVideo());
+  window.addEventListener("load", () => fitVideo());
 
   // ---- the menu: "Courses" and "Prices" next to the website's own links ----
   // Both menus: the wide-screen one (a list) and the phone one (links in a column, shown when the menu button is tapped).
@@ -132,6 +169,7 @@
     if (m) { unmount("klc-band"); renderCategory(Number(m[1])); return; }
     unmount("klc-courses");
     if (path === "/" || path === "/catalog" || path === "/catalog/") renderBand(); else unmount("klc-band");
+    if (path === "/") renderVideo(); else unmount("klc-video");
   }
   document.addEventListener("change", e => {
     const sel = e.target.closest && e.target.closest("[data-klc-lang]");
@@ -144,7 +182,7 @@
   setInterval(() => {
     // (the page, whether the footer is there yet, whether our block is still in place, and whether a menu opened since: the phone menu draws its links only when tapped)
     const catalogLinks = [...document.querySelectorAll("#root a")].filter(a => a.textContent.trim() === "Catalog").length;
-    const key = location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + catalogLinks + "|" + document.querySelectorAll("[data-klc-nav]").length;
+    const key = location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + Boolean(document.getElementById("klc-video")) +"|" + catalogLinks + "|" + document.querySelectorAll("[data-klc-nav]").length;
     if (key !== last) { last = key; route(); }
   }, 400);
 })();
