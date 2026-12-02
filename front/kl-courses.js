@@ -2,7 +2,8 @@
 // The website itself is the one SanshTech built, unchanged; this script adds, on top of it:
 //   - on every category page (/categories/1 ... /categories/10): that topic's real courses, in any of the 10 languages, with "Start this course" and "Study with Kyro";
 //   - on the home and Catalog pages: a band that opens the full course list, and the prices;
-//   - "Courses" and "Prices" in the menu.
+//   - "Courses" and "Prices" in the menu;
+//   - (2 December 2026) one language for everything: the website's language menu, the course lists, the catalogue and the prices all follow the reader's one choice (kept as "lang"), and our own words are in that language too.
 // The courses come from the course catalogue (rebuilt every hour from Koach Learn's own course list), so new courses appear here by themselves.
 (() => {
   const CATALOGUE = "/courses/"; // the course list lives on this same website, at koachlearn.com/courses
@@ -17,7 +18,82 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
   const cache = {};
-  let state = { path: "", lang: store.get("kl-site-lang") || "en", shown: PAGE };
+  const I18N = () => window.KL_I18N || null; // the website's own translator (exposed by build/patch-languages.js)
+  const siteLang = () => { const i = I18N(); const l = (i && i.language) || window.KL_START_LANG || "en"; return LANGS().some(x => x.code === l) ? l : "en"; };
+  let state = { path: "", lang: siteLang(), shown: PAGE };
+  // our own words: English here, the other languages from lang/<code>.js (built from build/lang/addon-<code>.json)
+  const EN = {
+   "nav_courses": "Courses",
+   "nav_about": "About Ron",
+   "band_title": "Browse every Koach Learn course",
+   "band_text": "332 courses, each in 10 languages (over 3,300 in all), each with Kyro, a tutor who talks with you in your language.",
+   "see_courses": "See the courses",
+   "video_title": "Learn the play. Win the game.",
+   "video_text": "See how Koach Learn works: a real skill, in your own language, one step at a time with Kyro.",
+   "video_label": "Koach Learn introduction video, 66 seconds",
+   "talk_kyro": "Talk with Kyro",
+   "kyro_title": "Meet Kyro, your voice tutor",
+   "kyro_text": "Kyro is the tutor inside Koach Learn. You talk, Kyro listens and answers out loud, in your language. No typing needed.",
+   "kyro_video_label": "How Koach Learn works, and meet Kyro: a 68-second video with real Kyro screens",
+   "kyro_caption": "How it works, in 68 seconds, with real Kyro screens.",
+   "card1_title": "Finds your course",
+   "card1_text": "Say what you want to learn, and Kyro finds the courses in your language.",
+   "card2_title": "Teaches step by step",
+   "card2_text": "Kyro walks you through each lesson, one small step at a time.",
+   "card3_title": "Explains it again, simpler",
+   "card3_text": "Say \"explain it more simply\", or \"show it in English\", and Kyro does.",
+   "card4_title": "Checks what you learned",
+   "card4_text": "Kyro asks you questions as you go, so you are ready for the test and your certificate.",
+   "card5_title": "Remembers your place",
+   "card5_text": "Say \"continue my course\" any time, and Kyro picks up where you stopped.",
+   "card6_title": "Speaks 10 languages",
+   "card6_text": "English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic.",
+   "try_saying": "Try saying:",
+   "try_1": "Find me a course on farming.",
+   "try_then": "Then:",
+   "try_2": "Help me study number 1.",
+   "talk_kyro_now": "Talk with Kyro now",
+   "for_orgs": "For organizations"
+  };
+  const T = key => ((window.KL_ADDON_TEXT && window.KL_ADDON_TEXT[state.lang]) || {})[key] || EN[key];
+  const isRtl = lang => Boolean((LANGS().find(l => l.code === lang) || {}).rtl);
+
+  // ---- one language for the whole site ----
+  const loaded = { en: true };
+  function loadWords(lang) {
+    if (loaded[lang]) return Promise.resolve();
+    if (window.KL_SITE_TEXT && window.KL_SITE_TEXT[lang] && window.KL_ADDON_TEXT && window.KL_ADDON_TEXT[lang]) { loaded[lang] = true; return Promise.resolve(); }
+    return new Promise(done => { const tag = document.createElement("script"); tag.src = `/lang/${lang}.js`; tag.onload = tag.onerror = () => done(); document.head.appendChild(tag); })
+      .then(() => { loaded[lang] = true; });
+  }
+  function useLang(lang) {
+    state.lang = lang; state.shown = PAGE;
+    store.set("lang", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr";
+    route(true);
+    queueLoose();
+  }
+  // a language chosen anywhere (the website's menu, or ours) is used everywhere; its words are loaded first if they are not here yet
+  function chooseLang(lang) {
+    if (!LANGS().some(l => l.code === lang)) return;
+    loadWords(lang).then(() => {
+      const i = I18N();
+      if (i && window.KL_SITE_TEXT && window.KL_SITE_TEXT[lang]) i.addResourceBundle(lang, "translation", window.KL_SITE_TEXT[lang], true, true);
+      if (i && i.language !== lang) i.changeLanguage(lang); // (the website then tells us, below)
+      else { if (i) i.changeLanguage(lang); useLang(lang); }
+    });
+  }
+  (function follow() {
+    const i = I18N();
+    if (!i) { setTimeout(follow, 100); return; }
+    if (window.KL_START_LANG && window.KL_SITE_TEXT && window.KL_SITE_TEXT[window.KL_START_LANG]) loaded[window.KL_START_LANG] = true;
+    i.on("languageChanged", lang => {
+      if (!loaded[lang]) { chooseLang(lang); return; } // the website's own menu picked a language whose words are not here yet: load them, then show them
+      if (lang !== state.lang || document.documentElement.lang !== lang) useLang(lang);
+    });
+    if (i.language !== state.lang) useLang(siteLang());
+  })();
 
   async function courses(lang) {
     if (!cache[lang]) cache[lang] = fetch(`${CATALOGUE}data/${lang}.json`, { cache: "no-cache" }).then(r => (r.ok ? r.json() : [])).catch(() => []);
@@ -120,38 +196,41 @@
     const box = mount("klc-band");
     if (!box) return;
     box.className = "klc-band";
-    box.innerHTML = `<div><strong>Browse every Koach Learn course</strong><span>332 courses, each in 10 languages (over 3,300 in all), each with Kyro, a tutor who talks with you in your language.</span></div>
-      <div><a href="${CATALOGUE}" target="_blank" rel="noopener">See the courses</a><a class="klc-alt" href="${CATALOGUE}prices.html" target="_blank" rel="noopener">Prices</a></div>`;
+    if (box.dataset.lang === state.lang && box.firstChild) return;
+    box.dataset.lang = state.lang; box.lang = state.lang; box.dir = isRtl(state.lang) ? "rtl" : "ltr";
+    box.innerHTML = `<div><strong>${esc(T("band_title"))}</strong><span>${esc(T("band_text"))}</span></div>
+      <div><a href="${CATALOGUE}#lang=${state.lang}" target="_blank" rel="noopener">${esc(T("see_courses"))}</a><a class="klc-alt" href="${CATALOGUE}prices.html#lang=${state.lang}" target="_blank" rel="noopener">${esc(pricesWord(state.lang))}</a></div>`;
   }
 
   // ---- home: the Koach Learn video, right under the opening section ----
   function renderVideo() {
     const hero = document.querySelector("#root .homepage-body > header");
     if (!hero) return;
-    if (document.getElementById("klc-video")) { if (hero.nextElementSibling && hero.nextElementSibling.id === "klc-video") return; unmount("klc-video"); }
+    const old = document.getElementById("klc-video");
+    if (old) { if (hero.nextElementSibling === old && old.dataset.lang === state.lang) return; unmount("klc-video"); }
     const box = document.createElement("section");
-    box.id = "klc-video"; box.className = "klc-video";
-    box.innerHTML = `<h2>Learn the play. Win the game.</h2>
-      <p>See how Koach Learn works: a real skill, in your own language, one step at a time with Kyro.</p>
-      <video controls playsinline preload="none" poster="/media/koachlearn-intro-poster.jpg" aria-label="Koach Learn introduction video, 66 seconds">
+    box.id = "klc-video"; box.className = "klc-video"; box.dataset.lang = state.lang; box.lang = state.lang; box.dir = isRtl(state.lang) ? "rtl" : "ltr";
+    box.innerHTML = `<h2>${esc(T("video_title"))}</h2>
+      <p>${esc(T("video_text"))}</p>
+      <video controls playsinline preload="none" poster="/media/koachlearn-intro-poster.jpg" aria-label="${esc(T("video_label"))}">
         <source src="/media/koachlearn-intro.mp4" type="video/mp4"></video>
-      <div class="klc-video-act"><a href="${CATALOGUE}">See the courses</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">Talk with Kyro</a></div>
+      <div class="klc-video-act"><a href="${CATALOGUE}#lang=${state.lang}">${esc(T("see_courses"))}</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">${esc(T("talk_kyro"))}</a></div>
       <div class="klc-kyro-box" id="meet-kyro">
-        <h2>Meet Kyro, your voice tutor</h2>
-        <p>Kyro is the tutor inside Koach Learn. You talk, Kyro listens and answers out loud, in your language. No typing needed.</p>
-        <video controls playsinline preload="none" poster="/media/koachlearn-how-it-works-poster.jpg" aria-label="How Koach Learn works, and meet Kyro: a 68-second video with real Kyro screens">
+        <h2>${esc(T("kyro_title"))}</h2>
+        <p>${esc(T("kyro_text"))}</p>
+        <video controls playsinline preload="none" poster="/media/koachlearn-how-it-works-poster.jpg" aria-label="${esc(T("kyro_video_label"))}">
           <source src="/media/koachlearn-how-it-works.mp4" type="video/mp4"></video>
-        <p class="klc-kyro-cap">How it works, in 68 seconds, with real Kyro screens.</p>
+        <p class="klc-kyro-cap">${esc(T("kyro_caption"))}</p>
         <div class="klc-kyro-grid">
-          <div><span aria-hidden="true">🎧</span><b>Finds your course</b>Say what you want to learn, and Kyro finds the courses in your language.</div>
-          <div><span aria-hidden="true">👣</span><b>Teaches step by step</b>Kyro walks you through each lesson, one small step at a time.</div>
-          <div><span aria-hidden="true">💬</span><b>Explains it again, simpler</b>Say "explain it more simply", or "show it in English", and Kyro does.</div>
-          <div><span aria-hidden="true">✅</span><b>Checks what you learned</b>Kyro asks you questions as you go, so you are ready for the test and your certificate.</div>
-          <div><span aria-hidden="true">🔁</span><b>Remembers your place</b>Say "continue my course" any time, and Kyro picks up where you stopped.</div>
-          <div><span aria-hidden="true">🌍</span><b>Speaks 10 languages</b>English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic.</div>
+          <div><span aria-hidden="true">🎧</span><b>${esc(T("card1_title"))}</b>${esc(T("card1_text"))}</div>
+          <div><span aria-hidden="true">👣</span><b>${esc(T("card2_title"))}</b>${esc(T("card2_text"))}</div>
+          <div><span aria-hidden="true">💬</span><b>${esc(T("card3_title"))}</b>${esc(T("card3_text"))}</div>
+          <div><span aria-hidden="true">✅</span><b>${esc(T("card4_title"))}</b>${esc(T("card4_text"))}</div>
+          <div><span aria-hidden="true">🔁</span><b>${esc(T("card5_title"))}</b>${esc(T("card5_text"))}</div>
+          <div><span aria-hidden="true">🌍</span><b>${esc(T("card6_title"))}</b>${esc(T("card6_text"))}</div>
         </div>
-        <p class="klc-kyro-try">Try saying: <q>Find me a course on farming.</q> Then: <q>Help me study number 1.</q></p>
-        <div class="klc-video-act"><a href="${KYRO}" target="_blank" rel="noopener">Talk with Kyro now</a><a class="klc-alt" href="${ABOUT_LIVE ? "/about/#pilot" : `${CATALOGUE}prices.html`}">For organizations</a></div>
+        <p class="klc-kyro-try">${esc(T("try_saying"))} <q>${esc(T("try_1"))}</q> ${esc(T("try_then"))} <q>${esc(T("try_2"))}</q></p>
+        <div class="klc-video-act"><a href="${KYRO}" target="_blank" rel="noopener">${esc(T("talk_kyro_now"))}</a><a class="klc-alt" href="${ABOUT_LIVE ? "/about/#pilot" : `${CATALOGUE}prices.html#lang=${state.lang}`}">${esc(T("for_orgs"))}</a></div>
       </div>`;
     hero.parentNode.insertBefore(box, hero.nextSibling);
     fitVideo();
@@ -172,15 +251,23 @@
 
   // ---- the menu: "Courses" and "Prices" next to the website's own links ----
   // Both menus: the wide-screen one (a list) and the phone one (links in a column, shown when the menu button is tapped).
+  // the website's "Catalog" links, found by where they go (their word changes with the language: "Catálogo", "Katalogi" ...)
+  const catalogLinks = () => [...document.querySelectorAll("#root a")].filter(a => /^\/catalog\/?$/.test(new URL(a.href, location.href).pathname) && !a.closest("[data-klc-nav]") && !a.closest("footer"));
   function renderMenu() {
-    for (const catalog of [...document.querySelectorAll("#root a")].filter(a => a.textContent.trim() === "Catalog")) {
+    const labels = [[T("nav_courses"), `${CATALOGUE}#lang=${state.lang}`], [pricesWord(state.lang), `${CATALOGUE}prices.html#lang=${state.lang}`], ...(ABOUT_LIVE ? [[T("nav_about"), "/about/"]] : [])];
+    // already added: keep their words and addresses in the reader's language
+    for (const item of document.querySelectorAll("[data-klc-nav]")) {
+      const a = item.tagName === "A" ? item : item.querySelector("a"); const n = Number(item.getAttribute("data-klc-nav"));
+      if (a && labels[n] && (a.textContent !== labels[n][0] || a.getAttribute("href") !== labels[n][1])) { a.textContent = labels[n][0]; a.setAttribute("href", labels[n][1]); }
+    }
+    for (const catalog of catalogLinks()) {
       const model = catalog.closest("li") || catalog; // the item copied for each new link: the list item, or the link itself in the phone menu
       const holder = model.parentElement;
       if (!holder || holder.querySelector("[data-klc-nav]")) continue;
       let after = model;
-      for (const [label, href] of [["Courses", CATALOGUE], ["Prices", `${CATALOGUE}prices.html`], ...(ABOUT_LIVE ? [["About Ron", "/about/"]] : [])]) {
+      for (const [n, [label, href]] of labels.entries()) {
         const item = model.cloneNode(true);
-        item.setAttribute("data-klc-nav", "");
+        item.setAttribute("data-klc-nav", String(n));
         const a = item.tagName === "A" ? item : item.querySelector("a");
         a.textContent = label; a.href = href; a.removeAttribute("target");
         a.removeAttribute("aria-current");
@@ -190,15 +277,41 @@
     }
   }
 
+  // ---- words the website wrote straight into its pages, not through its translator (the whole Training page, "Page Not Found" ...) ----
+  // They are swapped for the reader's language as the page draws them (lang/<code>.js: KL_PAGE_TEXT), and put back when the reader returns to English. A text the website itself changes later is taken as new.
+  const ORIGINAL = new WeakMap(), WRITTEN = new WeakMap();
+  function translateLoose() {
+    const root = document.getElementById("root");
+    if (!root) return;
+    const words = state.lang !== "en" && window.KL_PAGE_TEXT ? window.KL_PAGE_TEXT[state.lang] : null;
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (n.parentElement && n.parentElement.closest("#klc-video,#klc-band,#klc-courses,[data-klc-nav],select")) continue;
+      const now = n.textContent;
+      const orig = WRITTEN.get(n) === now ? ORIGINAL.get(n) : now;
+      const key = orig.trim();
+      if (!key || (!words && !ORIGINAL.has(n))) continue;
+      const tr = words && Object.prototype.hasOwnProperty.call(words, key) ? words[key] : null;
+      const want = tr !== null ? orig.replace(key, () => tr) : orig; // (an empty translation is allowed: "Programs" after a heading whose language put the word first)
+      if (now !== want) n.textContent = want;
+      ORIGINAL.set(n, orig); WRITTEN.set(n, want);
+    }
+  }
+  let looseQueued = false;
+  const queueLoose = () => { if (looseQueued) return; looseQueued = true; setTimeout(() => { looseQueued = false; translateLoose(); }, 30); }; // (a timer, not the next screen paint: a page in a hidden tab gets no paints)
+  new MutationObserver(queueLoose).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  queueLoose(); // the page may already be drawn
+
   // ---- follow the website's page changes (it changes pages without reloading) ----
   // the footer's "About Us" link went nowhere (back to the home page): point it at the founder page
   function renderFooterLinks() {
     if (!ABOUT_LIVE) return;
-    for (const a of document.querySelectorAll("#root footer a")) if (a.textContent.trim() === "About Us" && a.getAttribute("href") !== "/about/") a.setAttribute("href", "/about/");
+    for (const a of document.querySelectorAll("#root footer a")) if ((a.textContent.trim() === "About Us" || (I18N() && a.textContent.trim() === I18N().t("About Us"))) && a.getAttribute("href") !== "/about/") a.setAttribute("href", "/about/");
   }
 
-  function route() {
+  function route(force) {
     const path = location.pathname;
+    if (force) { const band = document.getElementById("klc-band"); if (band) band.dataset.lang = ""; }
     renderMenu();
     renderFooterLinks();
     if (path !== state.path) { state.path = path; state.shown = PAGE; }
@@ -210,7 +323,7 @@
   }
   document.addEventListener("change", e => {
     const sel = e.target.closest && e.target.closest("[data-klc-lang]");
-    if (sel) { state.lang = sel.value; state.shown = PAGE; store.set("kl-site-lang", state.lang); route(); }
+    if (sel) chooseLang(sel.value);
   });
   document.addEventListener("click", e => {
     if (e.target.closest && e.target.closest("[data-klc-more]")) { state.shown += PAGE; route(); }
@@ -218,8 +331,7 @@
   let last = "";
   setInterval(() => {
     // (the page, whether the footer is there yet, whether our block is still in place, and whether a menu opened since: the phone menu draws its links only when tapped)
-    const catalogLinks = [...document.querySelectorAll("#root a")].filter(a => a.textContent.trim() === "Catalog").length;
-    const key = location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + Boolean(document.getElementById("klc-video")) +"|" + catalogLinks + "|" + document.querySelectorAll("[data-klc-nav]").length;
+    const key = state.lang + "|" + catalogLinks().length + "|" + location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + Boolean(document.getElementById("klc-video")) +"|" + document.querySelectorAll("[data-klc-nav]").length;
     if (key !== last) { last = key; route(); }
   }, 400);
 })();
