@@ -27,5 +27,6 @@ window.KL_ADDON_TEXT = window.KL_ADDON_TEXT || {}; // the words of our own addit
   window.KL_START_LANG = lang;
   document.documentElement.lang = lang;
   document.documentElement.dir = window.KL_SITE_LANGS.some(function (l) { return l.code === lang && l.rtl; }) ? "rtl" : "ltr"; // Arabic reads right to left: the whole page turns
+  document.write('<script src="/lang/en.js"><\/script>'); // corrections to the website's own English (the old SanshTech details), which every language falls back on
   if (lang !== "en") document.write('<script src="/lang/' + lang + '.js"><\/script>');
 })();
