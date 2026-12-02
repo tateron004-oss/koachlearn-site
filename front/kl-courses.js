@@ -9,6 +9,7 @@
   const SIGNIN = "https://www.dashboard.koachlearn.com";
   const KYRO = "https://nexus-genesis-certified.onrender.com/";
   const PAGE = 12;
+  const ABOUT_LIVE = false; // the founder page (/about/) goes live with the PO box address; until then no links point to it
   // the website's 10 categories -> the course topics (Koach Learn category ids) they hold
   const TOPICS = { 1: [9], 2: [10], 3: [14], 4: [43, 13], 5: [12], 6: [11, 13], 7: [16], 8: [17], 9: [15], 10: [23] };
   const LANGS = () => window.KL_LANGS || [{ code: "en", name: "English" }];
@@ -53,6 +54,18 @@
   .klc-video-act{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .klc-video-act a{display:inline-block;padding:12px 20px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box}
   .klc-video-act a.klc-alt{background:transparent;color:#c81e1e;border:2px solid #c81e1e}
+  .klc-kyro-box{margin-top:44px;padding:30px 26px;background:#fdf8ee;border:1px solid #e7e1d4;border-radius:18px;text-align:left}
+  .klc-kyro-box h2{text-align:center}
+  .klc-kyro-box>p{text-align:center;max-width:720px;margin-left:auto;margin-right:auto}
+  .klc-kyro-box video{margin:8px auto 6px;max-width:860px}
+  .klc-kyro-box .klc-kyro-cap{font-size:14px;margin:0 auto 22px}
+  .klc-kyro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:6px}
+  .klc-kyro-grid div{background:#fff;border:1px solid #e7e1d4;border-radius:14px;padding:16px 18px;color:#5b5b66;font-size:15px;line-height:1.5}
+  .klc-kyro-grid span{font-size:26px;display:block;margin-bottom:6px}
+  .klc-kyro-grid b{display:block;color:#1d1d1f;font-size:17px;margin-bottom:4px}
+  .klc-kyro-box .klc-kyro-try{margin:22px auto 0;font-size:17px;color:#1d1d1f}
+  .klc-kyro-try q{font-weight:700;color:#c81e1e}
+  @media (max-width:640px){.klc-kyro-box{padding:22px 16px}}
   @media (max-width:640px){.klc-video{padding:0 16px;margin-bottom:32px}.klc-video h2{font-size:26px}.klc-video p{font-size:16px}.klc-video video{border-radius:12px}}
   @media (max-width:640px){.klc{padding:0 16px}.klc-band{margin:16px;width:auto}.klc .klc-grid{grid-template-columns:1fr}.klc h2{font-size:24px}}
   `;
@@ -122,7 +135,24 @@
       <p>See how Koach Learn works: a real skill, in your own language, one step at a time with Kyro.</p>
       <video controls playsinline preload="none" poster="/media/koachlearn-intro-poster.jpg" aria-label="Koach Learn introduction video, 66 seconds">
         <source src="/media/koachlearn-intro.mp4" type="video/mp4"></video>
-      <div class="klc-video-act"><a href="${CATALOGUE}">See the courses</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">Talk with Kyro</a></div>`;
+      <div class="klc-video-act"><a href="${CATALOGUE}">See the courses</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">Talk with Kyro</a></div>
+      <div class="klc-kyro-box" id="meet-kyro">
+        <h2>Meet Kyro, your voice tutor</h2>
+        <p>Kyro is the tutor inside Koach Learn. You talk, Kyro listens and answers out loud, in your language. No typing needed.</p>
+        <video controls playsinline preload="none" poster="/media/koachlearn-how-it-works-poster.jpg" aria-label="How Koach Learn works, and meet Kyro: a 68-second video with real Kyro screens">
+          <source src="/media/koachlearn-how-it-works.mp4" type="video/mp4"></video>
+        <p class="klc-kyro-cap">How it works, in 68 seconds, with real Kyro screens.</p>
+        <div class="klc-kyro-grid">
+          <div><span aria-hidden="true">🎧</span><b>Finds your course</b>Say what you want to learn, and Kyro finds the courses in your language.</div>
+          <div><span aria-hidden="true">👣</span><b>Teaches step by step</b>Kyro walks you through each lesson, one small step at a time.</div>
+          <div><span aria-hidden="true">💬</span><b>Explains it again, simpler</b>Say "explain it more simply", or "show it in English", and Kyro does.</div>
+          <div><span aria-hidden="true">✅</span><b>Checks what you learned</b>Kyro asks you questions as you go, so you are ready for the test and your certificate.</div>
+          <div><span aria-hidden="true">🔁</span><b>Remembers your place</b>Say "continue my course" any time, and Kyro picks up where you stopped.</div>
+          <div><span aria-hidden="true">🌍</span><b>Speaks 10 languages</b>English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic.</div>
+        </div>
+        <p class="klc-kyro-try">Try saying: <q>Find me a course on farming.</q> Then: <q>Help me study number 1.</q></p>
+        <div class="klc-video-act"><a href="${KYRO}" target="_blank" rel="noopener">Talk with Kyro now</a><a class="klc-alt" href="${ABOUT_LIVE ? "/about/#pilot" : `${CATALOGUE}prices.html`}">For organizations</a></div>
+      </div>`;
     hero.parentNode.insertBefore(box, hero.nextSibling);
     fitVideo();
   }
@@ -148,7 +178,7 @@
       const holder = model.parentElement;
       if (!holder || holder.querySelector("[data-klc-nav]")) continue;
       let after = model;
-      for (const [label, href] of [["Courses", CATALOGUE], ["Prices", `${CATALOGUE}prices.html`]]) {
+      for (const [label, href] of [["Courses", CATALOGUE], ["Prices", `${CATALOGUE}prices.html`], ...(ABOUT_LIVE ? [["About Ron", "/about/"]] : [])]) {
         const item = model.cloneNode(true);
         item.setAttribute("data-klc-nav", "");
         const a = item.tagName === "A" ? item : item.querySelector("a");
@@ -161,9 +191,16 @@
   }
 
   // ---- follow the website's page changes (it changes pages without reloading) ----
+  // the footer's "About Us" link went nowhere (back to the home page): point it at the founder page
+  function renderFooterLinks() {
+    if (!ABOUT_LIVE) return;
+    for (const a of document.querySelectorAll("#root footer a")) if (a.textContent.trim() === "About Us" && a.getAttribute("href") !== "/about/") a.setAttribute("href", "/about/");
+  }
+
   function route() {
     const path = location.pathname;
     renderMenu();
+    renderFooterLinks();
     if (path !== state.path) { state.path = path; state.shown = PAGE; }
     const m = /^\/categories\/(\d+)\/?$/.exec(path);
     if (m) { unmount("klc-band"); renderCategory(Number(m[1])); return; }
