@@ -211,17 +211,24 @@
     if (old) { if (hero.nextElementSibling === old && old.dataset.lang === state.lang) return; unmount("klc-video"); }
     const box = document.createElement("section");
     box.id = "klc-video"; box.className = "klc-video"; box.dataset.lang = state.lang; box.lang = state.lang; box.dir = isRtl(state.lang) ? "rtl" : "ltr";
+    // (2 December 2026) both videos come in the reader's language: its narrator, its words on screen, and subtitles of what is said (media/<lang>/, built in KoachLearn-Promo-Video\languages)
+    const film = (name, label) => {
+      const dir = `/media/${state.lang}/`, langName = ((LANGS().find(l => l.code === state.lang) || {}).name) || state.lang;
+      return `<video controls playsinline preload="none" poster="${dir}${name}-poster.jpg" aria-label="${esc(label)}">
+          <source src="${dir}${name}.mp4" type="video/mp4"><track kind="subtitles" srclang="${state.lang}" label="${esc(langName)}" src="${dir}${name}.vtt" default></video>`;
+    };
+    // each language's videos have their own length (the words take longer to say in some): the "66 seconds" / "68 seconds" in the words is that language's
+    const SECONDS = { en: [66, 68], es: [71, 80], fr: [68, 76], pt: [70, 84], ar: [73, 96], sw: [70, 80], ha: [74, 81], yo: [77, 89], ig: [76, 91], am: [66, 69] }[state.lang] || [66, 68];
+    const timed = (key, from, n) => T(key).replace(String(from), String(n));
     box.innerHTML = `<h2>${esc(T("video_title"))}</h2>
       <p>${esc(T("video_text"))}</p>
-      <video controls playsinline preload="none" poster="/media/koachlearn-intro-poster.jpg" aria-label="${esc(T("video_label"))}">
-        <source src="/media/koachlearn-intro.mp4" type="video/mp4"></video>
+      ${film("koachlearn-intro", timed("video_label", 66, SECONDS[0]))}
       <div class="klc-video-act"><a href="${CATALOGUE}#lang=${state.lang}">${esc(T("see_courses"))}</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">${esc(T("talk_kyro"))}</a></div>
       <div class="klc-kyro-box" id="meet-kyro">
         <h2>${esc(T("kyro_title"))}</h2>
         <p>${esc(T("kyro_text"))}</p>
-        <video controls playsinline preload="none" poster="/media/koachlearn-how-it-works-poster.jpg" aria-label="${esc(T("kyro_video_label"))}">
-          <source src="/media/koachlearn-how-it-works.mp4" type="video/mp4"></video>
-        <p class="klc-kyro-cap">${esc(T("kyro_caption"))}</p>
+        ${film("koachlearn-how-it-works", timed("kyro_video_label", 68, SECONDS[1]))}
+        <p class="klc-kyro-cap">${esc(timed("kyro_caption", 68, SECONDS[1]))}</p>
         <div class="klc-kyro-grid">
           <div><span aria-hidden="true">🎧</span><b>${esc(T("card1_title"))}</b>${esc(T("card1_text"))}</div>
           <div><span aria-hidden="true">👣</span><b>${esc(T("card2_title"))}</b>${esc(T("card2_text"))}</div>
