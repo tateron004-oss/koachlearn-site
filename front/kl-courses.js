@@ -103,6 +103,7 @@
 
   // ---- styles (scoped to our own blocks) ----
   const css = `
+  #root h1,#root h2,#root h3{overflow-wrap:break-word} /* a long word in another language (Hausa "Rukunoninmu") wraps instead of running past a phone screen */
   .klc{max-width:1200px;margin:24px auto 40px;padding:0 24px;font-family:inherit;color:#1d1d1f}
   .klc h2{font-size:28px;font-weight:700;color:#c81e1e;margin:0 0 6px}
   .klc .klc-sub{color:#5b5b66;margin:0 0 16px}
