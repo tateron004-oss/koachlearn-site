@@ -1,6 +1,6 @@
 {
   "Comfortable Learning": "Kujifunza kutakuwa rahisi na kwa starehe ukiwa na Koach Learn.",
-  "How do I contact customer support?_answer": "Ikiwa una swali lolote au unahitaji msaada, tuandikie barua pepe kwa koachlearn@gmail.com. Kwa msaada wa kozi, unaweza pia kumuuliza Kyro, mwalimu wako, wakati wowote.",
+  "How do I contact customer support?_answer": "Ikiwa una swali lolote au unahitaji msaada, tuandikie barua pepe kwa koachlearn@gmail.com. Kwa msaada wa kozi, unaweza pia kumuuliza Kyro, mwalimu wako, wakati wowote. Unaweza pia kutupigia simu kwa +1 (650) 265-1193.",
   "What subscription plans are available for individuals on Koach Learn?": "Koach Learn inagharimu kiasi gani?",
   "What subscription plans are available for individuals on Koach Learn?_answer": "Unalipa kwa kila kozi. Hakuna usajili wa kila mwezi. Unaweza kununua kozi 1, kozi 3 au kozi 10, au kozi zote kwa mwaka mmoja. Kila kozi inajumuisha dakika 90 za kuongea na Kyro, masomo, mitihani na cheti, na una miezi 12 ya kuimaliza. Bei zinategemea nchi yako: tazama ukurasa wa Bei.",
   "Can I change my subscription plan later?": "Je, ninaweza kununua kozi zaidi baadaye?",
@@ -15,5 +15,7 @@
   "kl_price_2": "Dakika 90 za kuongea na Kyro katika kila kozi",
   "kl_price_3": "Masomo, mitihani na cheti katika kila kozi",
   "kl_price_4": "Miezi 12 ya kumaliza kila kozi",
-  "kl_price_button": "Tazama bei za nchi yako"
+  "kl_price_button": "Tazama bei za nchi yako",
+  "Contact Us By Phone_text": "Tupigie simu. Tusipoweza kujibu, acha ujumbe na tutakupigia tena.",
+  "kl_phone_line": "Simu: +1 (650) 265-1193"
 }

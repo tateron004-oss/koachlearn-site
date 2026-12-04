@@ -1,6 +1,6 @@
 {
   "Comfortable Learning": "በKoach Learn መማር በጣም ምቹ ይሆንልዎታል።",
-  "How do I contact customer support?_answer": "ጥያቄ ካለዎት ወይም እገዛ ከፈለጉ፣ ወደ koachlearn@gmail.com ኢሜይል ይላኩልን። በኮርስ ላይ እገዛ ከፈለጉ ደግሞ አስተማሪዎን Kyroን በማንኛውም ጊዜ መጠየቅ ይችላሉ።",
+  "How do I contact customer support?_answer": "ጥያቄ ካለዎት ወይም እገዛ ከፈለጉ፣ ወደ koachlearn@gmail.com ኢሜይል ይላኩልን። በኮርስ ላይ እገዛ ከፈለጉ ደግሞ አስተማሪዎን Kyroን በማንኛውም ጊዜ መጠየቅ ይችላሉ። እንዲሁም በ+1 (650) 265-1193 ሊደውሉልን ይችላሉ።",
   "What subscription plans are available for individuals on Koach Learn?": "የKoach Learn ዋጋ ስንት ነው?",
   "What subscription plans are available for individuals on Koach Learn?_answer": "የሚከፍሉት በኮርስ ነው። ወርሃዊ ምዝገባ የለም። 1 ኮርስ፣ 3 ኮርሶች ወይም 10 ኮርሶች፣ አለዚያም ሁሉንም ኮርሶች ለአንድ ዓመት መግዛት ይችላሉ። እያንዳንዱ ኮርስ ከKyro ጋር የ90 ደቂቃ ንግግርን፣ ትምህርቶቹን፣ ፈተናዎቹንና የምስክር ወረቀቱን ያካትታል፤ ኮርሱን ለመጨረስም 12 ወራት አለዎት። ዋጋው እንደሚኖሩበት አገር ይለያያል፤ «ዋጋዎች» የሚለውን ገጽ ይመልከቱ።",
   "Can I change my subscription plan later?": "በኋላ ተጨማሪ ኮርሶችን መግዛት እችላለሁ?",
@@ -15,5 +15,7 @@
   "kl_price_2": "በእያንዳንዱ ኮርስ ከKyro ጋር የ90 ደቂቃ ንግግር",
   "kl_price_3": "በእያንዳንዱ ኮርስ ትምህርቶች፣ ፈተናዎችና የምስክር ወረቀት",
   "kl_price_4": "እያንዳንዱን ኮርስ ለመጨረስ 12 ወራት",
-  "kl_price_button": "ለአገርዎ ያሉትን ዋጋዎች ይመልከቱ"
+  "kl_price_button": "ለአገርዎ ያሉትን ዋጋዎች ይመልከቱ",
+  "Contact Us By Phone_text": "ይደውሉልን። መመለስ ካልቻልን መልእክት ይተዉ፤ መልሰን እንደውልልዎታለን።",
+  "kl_phone_line": "ስልክ፦ +1 (650) 265-1193"
 }

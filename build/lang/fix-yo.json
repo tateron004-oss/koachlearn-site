@@ -1,6 +1,6 @@
 {
   "Comfortable Learning": "Ẹ̀kọ́ kíkọ́ yóò rọrùn fún ọ gan-an pẹ̀lú Koach Learn.",
-  "How do I contact customer support?_answer": "Bí o bá ní ìbéèrè tàbí o nílò ìrànlọ́wọ́, fi ímeèlì ránṣẹ́ sí wa ní koachlearn@gmail.com. Fún ìrànlọ́wọ́ nínú ẹ̀kọ́ kan, o tún lè béèrè lọ́wọ́ Kyro, olùkọ́ rẹ, nígbàkígbà.",
+  "How do I contact customer support?_answer": "Bí o bá ní ìbéèrè tàbí o nílò ìrànlọ́wọ́, fi ímeèlì ránṣẹ́ sí wa ní koachlearn@gmail.com. Fún ìrànlọ́wọ́ nínú ẹ̀kọ́ kan, o tún lè béèrè lọ́wọ́ Kyro, olùkọ́ rẹ, nígbàkígbà. O tún lè pè wá ní +1 (650) 265-1193.",
   "What subscription plans are available for individuals on Koach Learn?": "Èló ni Koach Learn ń ná?",
   "What subscription plans are available for individuals on Koach Learn?_answer": "O ń sanwó fún ẹ̀kọ́ kọ̀ọ̀kan. Kò sí owó oṣooṣù. O lè ra ẹ̀kọ́ 1, ẹ̀kọ́ 3 tàbí ẹ̀kọ́ 10, tàbí gbogbo ẹ̀kọ́ fún ọdún kan. Ẹ̀kọ́ kọ̀ọ̀kan ní ìṣẹ́jú 90 ti bíbá Kyro sọ̀rọ̀, àwọn ẹ̀kọ́ inú rẹ̀, àwọn ìdánwò àti ìwé-ẹ̀rí, o sì ní oṣù 12 láti parí rẹ̀. Iye owó sinmi lórí orílẹ̀-èdè rẹ: wo ojú-ìwé Iye owó.",
   "Can I change my subscription plan later?": "Ṣé mo lè ra ẹ̀kọ́ sí i lẹ́yìn náà?",
@@ -15,5 +15,7 @@
   "kl_price_2": "Ìṣẹ́jú 90 ti bíbá Kyro sọ̀rọ̀ nínú ẹ̀kọ́ kọ̀ọ̀kan",
   "kl_price_3": "Àwọn ẹ̀kọ́ inú rẹ̀, àwọn ìdánwò àti ìwé-ẹ̀rí nínú ẹ̀kọ́ kọ̀ọ̀kan",
   "kl_price_4": "Oṣù 12 láti parí ẹ̀kọ́ kọ̀ọ̀kan",
-  "kl_price_button": "Wo iye owó fún orílẹ̀-èdè rẹ"
+  "kl_price_button": "Wo iye owó fún orílẹ̀-èdè rẹ",
+  "Contact Us By Phone_text": "Pè wá. Bí a kò bá lè dáhùn, fi ọ̀rọ̀ sílẹ̀, a ó sì pè ọ́ padà.",
+  "kl_phone_line": "Fóònù: +1 (650) 265-1193"
 }

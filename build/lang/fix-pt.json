@@ -1,6 +1,6 @@
 {
   "Comfortable Learning": "Aprender vai ser muito confortável com a Koach Learn.",
-  "How do I contact customer support?_answer": "Se você tiver alguma pergunta ou precisar de ajuda, escreva para koachlearn@gmail.com. Para ajuda com um curso, você também pode perguntar ao Kyro, o seu tutor, a qualquer momento.",
+  "How do I contact customer support?_answer": "Se você tiver alguma pergunta ou precisar de ajuda, escreva para koachlearn@gmail.com. Para ajuda com um curso, você também pode perguntar ao Kyro, o seu tutor, a qualquer momento. Você também pode ligar para +1 (650) 265-1193.",
   "What subscription plans are available for individuals on Koach Learn?": "Quanto custa a Koach Learn?",
   "What subscription plans are available for individuals on Koach Learn?_answer": "Você paga por curso. Não há assinatura. Você pode comprar 1 curso, 3 cursos ou 10 cursos, ou todos os cursos por um ano. Cada curso inclui 90 minutos de conversa com o Kyro, as aulas, os questionários e o certificado, e você tem 12 meses para terminá-lo. Os preços dependem do seu país: veja a página de Preços.",
   "Can I change my subscription plan later?": "Posso comprar mais cursos depois?",
@@ -15,5 +15,7 @@
   "kl_price_2": "90 minutos de conversa com o Kyro em cada curso",
   "kl_price_3": "Aulas, questionários e um certificado em cada curso",
   "kl_price_4": "12 meses para terminar cada curso",
-  "kl_price_button": "Ver os preços do seu país"
+  "kl_price_button": "Ver os preços do seu país",
+  "Contact Us By Phone_text": "Ligue para nós. Se não pudermos atender, deixe um recado e retornaremos a ligação.",
+  "kl_phone_line": "Telefone: +1 (650) 265-1193"
 }
