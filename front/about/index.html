@@ -47,6 +47,14 @@
   .story .vow{font-size:24px;font-weight:700;color:var(--red);border-left:6px solid var(--red);padding:6px 0 6px 18px;margin:24px 0}
   .story .close{font-size:22px;font-weight:900;margin:26px 0 6px}
   .story .sign{color:var(--muted);font-weight:500;margin:0}
+  dialog#mailbox{border:0;border-radius:18px;padding:28px 28px 20px;max-width:440px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:inherit;color:var(--ink)}
+  dialog#mailbox::backdrop{background:rgba(0,0,0,.45)}
+  dialog#mailbox h2{margin:0 0 4px;font-size:26px}
+  dialog#mailbox .addr{margin:0 0 18px;font-size:19px;font-weight:700}
+  dialog#mailbox .choices{display:flex;flex-direction:column;gap:10px}
+  dialog#mailbox .choices .btn{margin:0;text-align:center;font:inherit;font-weight:700;cursor:pointer;font-size:17px}
+  dialog#mailbox .x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
+  dialog#mailbox .copied{min-height:1.4em;margin:10px 0 0;color:#06753f;font-weight:700}
   @media (max-width:700px){.story{padding:22px;font-size:17px}.story .vow{font-size:20px}.story .close{font-size:19px}}
   .contact{margin-top:40px;background:var(--red);color:#fff;border-radius:16px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
   .contact h2{color:#fff;margin:0 0 4px;font-size:26px}
@@ -76,7 +84,7 @@
       <h1>Ron Tate</h1>
       <p class="tag">A coach at heart, a teacher by profession, a builder by instinct.</p>
       <a class="btn solid" href="https://www.linkedin.com/in/ron-tate-abb31234/" target="_blank" rel="noopener">Ron on LinkedIn</a>
-      <a class="btn line" href="mailto:koachlearn@gmail.com">Email Ron</a>
+      <a class="btn line mail" href="mailto:koachlearn@gmail.com?subject=Hello%20Ron" data-subject="Hello Ron">Email Ron</a>
     </div>
   </section>
 
@@ -130,9 +138,47 @@
 
   <section class="contact">
     <div><h2>Talk with Ron</h2><p>koachlearn@gmail.com · <a href="tel:+16502651193" style="color:#fff">+1 (650) 265-1193</a></p></div>
-    <a class="btn" href="mailto:koachlearn@gmail.com?subject=Koach%20Learn%20pilot">Ask about a pilot</a>
+    <a class="btn mail" href="mailto:koachlearn@gmail.com?subject=Koach%20Learn%20pilot" data-subject="Koach Learn pilot">Ask about a pilot</a>
   </section>
 </main>
+<!-- Email choices (4 Dec 2026): a plain mailto link opens the computer's own mail app, which on many computers is an app nobody set up (Ron hit exactly this).
+     So the email buttons open this box instead: write in Gmail, use your own mail app, or copy the address. Without JavaScript the buttons stay plain mailto links. -->
+<dialog id="mailbox" aria-labelledby="mailbox-title">
+  <button type="button" class="x" aria-label="Close" data-close>×</button>
+  <h2 id="mailbox-title">Write to Ron</h2>
+  <p class="addr">koachlearn@gmail.com</p>
+  <div class="choices">
+    <a class="btn solid" id="mb-gmail" target="_blank" rel="noopener">Write in Gmail</a>
+    <a class="btn line" id="mb-app">Use my email app</a>
+    <button type="button" class="btn line" id="mb-copy">Copy the address</button>
+  </div>
+  <p class="copied" id="mb-copied" role="status"></p>
+  <p class="note">Prefer to call or text? <a href="tel:+16502651193">+1 (650) 265-1193</a></p>
+</dialog>
+<script>
+(function () {
+  var box = document.getElementById("mailbox");
+  if (!box || typeof box.showModal !== "function") return; // very old browsers: keep the plain mailto links
+  var ADDR = "koachlearn@gmail.com", gmail = document.getElementById("mb-gmail"), app = document.getElementById("mb-app"), copied = document.getElementById("mb-copied");
+  document.querySelectorAll("a.mail").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var subject = link.getAttribute("data-subject") || "";
+      gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(ADDR) + "&su=" + encodeURIComponent(subject);
+      app.href = "mailto:" + ADDR + "?subject=" + encodeURIComponent(subject);
+      copied.textContent = "";
+      box.showModal();
+    });
+  });
+  document.getElementById("mb-copy").addEventListener("click", function () {
+    function done() { copied.textContent = "Copied: " + ADDR; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ADDR).then(done, fallback); else fallback();
+    function fallback() { var t = document.createElement("textarea"); t.value = ADDR; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (err) { copied.textContent = "Our address: " + ADDR; } t.remove(); }
+  });
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.hasAttribute("data-close")) box.close(); });
+  [gmail, app].forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { box.close(); }, 300); }); });
+})();
+</script>
 <footer>© Koach Learn · <a href="/">koachlearn.com</a><br>Koach Learn, 4245 West Lane #9202, Stockton, CA 95208, USA</footer>
 </body>
 </html>
