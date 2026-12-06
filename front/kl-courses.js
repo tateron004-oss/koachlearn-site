@@ -28,6 +28,7 @@
    "band_title": "Browse every Koach Learn course",
    "band_text": "332 courses, each in 10 languages (over 3,300 in all), each with Kyro, a tutor who talks with you in your language.",
    "see_courses": "See the courses",
+   "tagline": "No one should be left behind because no one showed them how.", // Ron's tagline, chosen 5 Dec 2026
    "video_title": "Learn the play. Win the game.",
    "video_text": "See how Koach Learn works: a real skill, in your own language, one step at a time with Kyro.",
    "video_label": "Koach Learn introduction video, 66 seconds",
@@ -125,6 +126,7 @@
   .klc-band a{display:inline-block;padding:12px 18px;border-radius:10px;background:#fff;color:#c81e1e;font-weight:700;text-decoration:none;margin:4px 4px 4px 0}
   .klc-band a.klc-alt{background:transparent;color:#fff;border:2px solid #fff}
   .klc-video{max-width:1000px;margin:8px auto 48px;padding:0 24px;text-align:center;box-sizing:border-box}
+  .klc-video p.klc-tagline{font-size:28px;font-weight:900;line-height:1.3;color:#1d1d1f;margin:0 auto 22px;max-width:820px}
   .klc-video h2{font-size:34px;font-weight:700;color:#c81e1e;margin:0 0 8px}
   .klc-video p{color:#5b5b66;font-size:18px;margin:0 0 20px}
   .klc-video video{display:block;width:100%;aspect-ratio:16/9;background:#1f4d36;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
@@ -143,7 +145,7 @@
   .klc-kyro-box .klc-kyro-try{margin:22px auto 0;font-size:17px;color:#1d1d1f}
   .klc-kyro-try q{font-weight:700;color:#c81e1e}
   @media (max-width:640px){.klc-kyro-box{padding:22px 16px}}
-  @media (max-width:640px){.klc-video{padding:0 16px;margin-bottom:32px}.klc-video h2{font-size:26px}.klc-video p{font-size:16px}.klc-video video{border-radius:12px}}
+  @media (max-width:640px){.klc-video p.klc-tagline{font-size:22px}.klc-video{padding:0 16px;margin-bottom:32px}.klc-video h2{font-size:26px}.klc-video p{font-size:16px}.klc-video video{border-radius:12px}}
   @media (max-width:640px){.klc{padding:0 16px}.klc-band{margin:16px;width:auto}.klc .klc-grid{grid-template-columns:1fr}.klc h2{font-size:24px}}
   `;
   const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
@@ -220,7 +222,8 @@
     // each language's videos have their own length (the words take longer to say in some): the "66 seconds" / "68 seconds" in the words is that language's
     const SECONDS = { en: [66, 68], es: [71, 80], fr: [68, 76], pt: [70, 84], ar: [73, 96], sw: [70, 80], ha: [74, 81], yo: [77, 89], ig: [76, 91], am: [66, 69] }[state.lang] || [66, 68];
     const timed = (key, from, n) => T(key).replace(String(from), String(n));
-    box.innerHTML = `<h2>${esc(T("video_title"))}</h2>
+    box.innerHTML = `<p class="klc-tagline">${esc(T("tagline"))}</p>
+      <h2>${esc(T("video_title"))}</h2>
       <p>${esc(T("video_text"))}</p>
       ${film("koachlearn-intro", timed("video_label", 66, SECONDS[0]))}
       <div class="klc-video-act"><a href="${CATALOGUE}#lang=${state.lang}">${esc(T("see_courses"))}</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">${esc(T("talk_kyro"))}</a></div>
