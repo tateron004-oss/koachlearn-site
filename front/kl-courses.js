@@ -220,7 +220,7 @@
           <source src="${dir}${name}.mp4" type="video/mp4"><track kind="subtitles" srclang="${state.lang}" label="${esc(langName)}" src="${dir}${name}.vtt" default></video>`;
     };
     // each language's videos have their own length (the words take longer to say in some): the "66 seconds" / "68 seconds" in the words is that language's
-    const SECONDS = { en: [66, 68], es: [71, 80], fr: [68, 76], pt: [70, 84], ar: [73, 96], sw: [70, 80], ha: [74, 81], yo: [77, 89], ig: [76, 91], am: [66, 69] }[state.lang] || [66, 68];
+    const SECONDS = { en: [70, 72], es: [74, 84], fr: [71, 80], pt: [74, 88], ar: [76, 100], sw: [74, 83], ha: [77, 84], yo: [81, 92], ig: [79, 95], am: [70, 72] }[state.lang] || [70, 72];
     const timed = (key, from, n) => T(key).replace(String(from), String(n));
     box.innerHTML = `<p class="klc-tagline">${esc(T("tagline"))}</p>
       <h2>${esc(T("video_title"))}</h2>
