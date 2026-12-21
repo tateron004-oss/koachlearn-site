@@ -9,6 +9,10 @@
   const CATALOGUE = "/courses/"; // the course list lives on this same website, at koachlearn.com/courses
   const SIGNIN = "https://www.dashboard.koachlearn.com";
   const KYRO = "https://nexus-genesis-certified.onrender.com/";
+  // A visitor who is only browsing is not sent to Kyro's sign-in screen: ?guest opens Kyro as a guest, in their language; ?choose does that and asks a few short questions to find the right course (20 Dec 2026).
+  const KYRO_GUEST = lang => `${KYRO}?guest=${lang}`;
+  const KYRO_CHOOSE = lang => `${KYRO}?choose=${lang}`;
+  const pickWord = lang => (words(lang).pick || words("en").pick || "Not sure which course? Let Kyro help you choose");
   const PAGE = 12;
   const ABOUT_LIVE = false; // the founder page (/about/) goes live with the PO box address; until then no links point to it
   // the website's 10 categories -> the course topics (Koach Learn category ids) they hold
@@ -130,6 +134,7 @@
   .klc-video h2{font-size:34px;font-weight:700;color:#c81e1e;margin:0 0 8px}
   .klc-video p{color:#5b5b66;font-size:18px;margin:0 0 20px}
   .klc-video video{display:block;width:100%;aspect-ratio:16/9;background:#1f4d36;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+  .klc-pick{display:block;width:fit-content;max-width:100%;margin:0 0 14px;padding:12px 18px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;line-height:1.3}
   .klc-video-act{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .klc-video-act a{display:inline-block;padding:12px 20px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box}
   .klc-video-act a.klc-alt{background:transparent;color:#c81e1e;border:2px solid #c81e1e}
@@ -178,6 +183,7 @@
     box.innerHTML = `
       <h2>${esc(title)}</h2>
       <p class="klc-sub">${esc(count)}</p>
+      <a class="klc-pick" href="${KYRO_CHOOSE(lang)}" target="_blank" rel="noopener">${esc(pickWord(lang))}</a>
       <div class="klc-bar"><label>${esc(W.change || "Language")} <select data-klc-lang>${LANGS().map(l => `<option value="${l.code}"${l.code === lang ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label></div>
       <div class="klc-grid">${shown.map(c => `
         <article class="klc-card">
@@ -202,7 +208,7 @@
     if (box.dataset.lang === state.lang && box.firstChild) return;
     box.dataset.lang = state.lang; box.lang = state.lang; box.dir = isRtl(state.lang) ? "rtl" : "ltr";
     box.innerHTML = `<div><strong>${esc(T("band_title"))}</strong><span>${esc(T("band_text"))}</span></div>
-      <div><a href="${CATALOGUE}#lang=${state.lang}" target="_blank" rel="noopener">${esc(T("see_courses"))}</a><a class="klc-alt" href="${CATALOGUE}prices.html#lang=${state.lang}" target="_blank" rel="noopener">${esc(pricesWord(state.lang))}</a></div>`;
+      <div><a href="${CATALOGUE}#lang=${state.lang}" target="_blank" rel="noopener">${esc(T("see_courses"))}</a><a class="klc-alt" href="${CATALOGUE}prices.html#lang=${state.lang}" target="_blank" rel="noopener">${esc(pricesWord(state.lang))}</a><a class="klc-alt" href="${KYRO_CHOOSE(state.lang)}" target="_blank" rel="noopener">${esc(pickWord(state.lang))}</a></div>`;
   }
 
   // ---- home: the Koach Learn video, right under the opening section ----
@@ -226,7 +232,7 @@
       <h2>${esc(T("video_title"))}</h2>
       <p>${esc(T("video_text"))}</p>
       ${film("koachlearn-intro", timed("video_label", 66, SECONDS[0]))}
-      <div class="klc-video-act"><a href="${CATALOGUE}#lang=${state.lang}">${esc(T("see_courses"))}</a><a class="klc-alt" href="${KYRO}" target="_blank" rel="noopener">${esc(T("talk_kyro"))}</a></div>
+      <div class="klc-video-act"><a href="${CATALOGUE}#lang=${state.lang}">${esc(T("see_courses"))}</a><a class="klc-alt" href="${KYRO_GUEST(state.lang)}" target="_blank" rel="noopener">${esc(T("talk_kyro"))}</a></div>
       <div class="klc-kyro-box" id="meet-kyro">
         <h2>${esc(T("kyro_title"))}</h2>
         <p>${esc(T("kyro_text"))}</p>
@@ -241,7 +247,7 @@
           <div><span aria-hidden="true">🌍</span><b>${esc(T("card6_title"))}</b>${esc(T("card6_text"))}</div>
         </div>
         <p class="klc-kyro-try">${esc(T("try_saying"))} <q>${esc(T("try_1"))}</q> ${esc(T("try_then"))} <q>${esc(T("try_2"))}</q></p>
-        <div class="klc-video-act"><a href="${KYRO}" target="_blank" rel="noopener">${esc(T("talk_kyro_now"))}</a><a class="klc-alt" href="${ABOUT_LIVE ? "/about/#pilot" : `${CATALOGUE}prices.html#lang=${state.lang}`}">${esc(T("for_orgs"))}</a></div>
+        <div class="klc-video-act"><a href="${KYRO_GUEST(state.lang)}" target="_blank" rel="noopener">${esc(T("talk_kyro_now"))}</a><a class="klc-alt" href="${ABOUT_LIVE ? "/about/#pilot" : `${CATALOGUE}prices.html#lang=${state.lang}`}">${esc(T("for_orgs"))}</a></div>
       </div>`;
     hero.parentNode.insertBefore(box, hero.nextSibling);
     fitVideo();
