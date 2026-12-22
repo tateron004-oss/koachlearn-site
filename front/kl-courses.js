@@ -8,8 +8,13 @@
 (() => {
   const CATALOGUE = "/courses/"; // the course list lives on this same website, at koachlearn.com/courses
   const SIGNIN = "https://www.dashboard.koachlearn.com";
-  // The courses Kyro's "help me choose" quiz starts a new learner on (agrinexus nexus/knowledge/course-choice.js, the first three of each kind of work): they get a "Start here" mark. The same list is in koachlearn-catalog site/app.js; change both together.
-  const STARTERS = new Set(["agri-soil-health", "agri-staple-crop-husbandry", "agri-livestock-health", "customer-service-excellence", "bookkeeping-basics", "time-management-goals", "resume-linkedin-interviews", "workplace-rights-professionalism", "everyday-math", "lead-managing-teams", "lead-coaching-mentoring", "nonprofit-volunteer-management", "basic-computer-skills", "smartphone-tablet", "internet-basics", "youth-what-is-ai", "youth-first-job", "youth-college-or-trade"]);
+  // The courses a new learner starts with get a "Start here" mark. The ONE list lives in koachlearn-catalog's starters.json (served at /courses/starters.json; also read by the course list and Kyro's "help me choose" quiz);
+  // if it cannot be read, no course is marked.
+  let STARTERS = new Set(); let startersRead = null;
+  function loadStarters() {
+    if (!startersRead) startersRead = fetch(`${CATALOGUE}starters.json`, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).then(body => { STARTERS = new Set(Object.values((body && body.start) || {}).flat().filter(slug => typeof slug === "string")); }).catch(() => {});
+    return startersRead;
+  }
   const KYRO = "https://nexus-genesis-certified.onrender.com/";
   // A visitor who is only browsing is not sent to Kyro's sign-in screen: ?guest opens Kyro as a guest, in their language; ?choose does that and asks a few short questions to find the right course (20 Dec 2026).
   const KYRO_GUEST = lang => `${KYRO}?guest=${lang}`;
@@ -184,6 +189,7 @@
     const lang = state.lang;
     const W = words(lang);
     const ids = TOPICS[siteCat] || [];
+    await loadStarters();
     const list = (await courses(lang)).filter(c => (c.cats || [c.c]).some(id => ids.includes(id)));
     if (state.path !== location.pathname || state.lang !== lang) return; // the page moved on while loading
     const title = ids.map(id => catName(id, lang)).filter(Boolean).join(" · ");
