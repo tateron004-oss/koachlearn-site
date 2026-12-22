@@ -8,6 +8,8 @@
 (() => {
   const CATALOGUE = "/courses/"; // the course list lives on this same website, at koachlearn.com/courses
   const SIGNIN = "https://www.dashboard.koachlearn.com";
+  // The courses Kyro's "help me choose" quiz starts a new learner on (agrinexus nexus/knowledge/course-choice.js, the first three of each kind of work): they get a "Start here" mark. The same list is in koachlearn-catalog site/app.js; change both together.
+  const STARTERS = new Set(["agri-soil-health", "agri-staple-crop-husbandry", "agri-livestock-health", "customer-service-excellence", "bookkeeping-basics", "time-management-goals", "resume-linkedin-interviews", "workplace-rights-professionalism", "everyday-math", "lead-managing-teams", "lead-coaching-mentoring", "nonprofit-volunteer-management", "basic-computer-skills", "smartphone-tablet", "internet-basics", "youth-what-is-ai", "youth-first-job", "youth-college-or-trade"]);
   const KYRO = "https://nexus-genesis-certified.onrender.com/";
   // A visitor who is only browsing is not sent to Kyro's sign-in screen: ?guest opens Kyro as a guest, in their language; ?choose does that and asks a few short questions to find the right course (20 Dec 2026).
   const KYRO_GUEST = lang => `${KYRO}?guest=${lang}`;
@@ -122,6 +124,10 @@
   .klc .klc-card h3{font-size:18px;line-height:1.35;margin:0}
   .klc .klc-learn{font-size:14px;color:#5b5b66;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .klc .klc-learn b{color:#1d1d1f}
+  .klc .klc-badge{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:999px;background:#e8f3ec;color:#1d5c34;font-weight:700;font-size:12px;vertical-align:middle}
+  .klc .klc-facts{font-size:13px;margin:0;color:#1d1d1f}
+  .klc .klc-price{margin:0 0 14px;font-size:15px}
+  .klc .klc-price a{color:#c81e1e;font-weight:600;text-underline-offset:2px}
   .klc .klc-act{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
   .klc .klc-go,.klc .klc-btn{display:inline-block;padding:10px 16px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;border:0;cursor:pointer;font:inherit;font-weight:600}
   .klc .klc-kyro{display:inline-block;padding:10px 16px;border-radius:10px;border:2px solid #c81e1e;color:#c81e1e;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box}
@@ -187,13 +193,15 @@
     box.innerHTML = `
       <h2>${esc(title)}</h2>
       <p class="klc-sub">${esc(count)}</p>
+      <p class="klc-price">${esc(W.band || "From $9 a course. No subscription. Retake the final test free.")} <a href="${CATALOGUE}prices.html#lang=${lang}" target="_blank" rel="noopener">${esc(W.bandLink || "Prices for your country")}</a></p>
       <a class="klc-pick" href="${KYRO_CHOOSE(lang)}" target="_blank" rel="noopener">${esc(pickWord(lang))}</a>
       <a class="klc-pick klc-career" href="${KYRO_CAREER(lang)}" target="_blank" rel="noopener">${esc(careerWord(lang))}</a>
       <div class="klc-bar"><label>${esc(W.change || "Language")} <select data-klc-lang>${LANGS().map(l => `<option value="${l.code}"${l.code === lang ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label></div>
       <div class="klc-grid">${shown.map(c => `
         <article class="klc-card">
-          <h3>${esc(c.n)}</h3>
+          <h3>${esc(c.n)}${STARTERS.has(c.g) ? `<span class="klc-badge">${esc(W.starter || "Start here")}</span>` : ""}</h3>
           ${c.s ? `<p class="klc-learn"><b>${esc(W.learn || "You will learn")}:</b> ${esc(c.s)}</p>` : ""}
+          <p class="klc-facts">${esc(W.facts || "Taught by voice in your language · Certificate when you pass")}</p>
           <div class="klc-act"><a class="klc-go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(W.start || "Start this course")}</a>${c.g ? `<a class="klc-kyro" href="${KYRO}?study=${lang}:${encodeURIComponent(c.g)}" target="_blank" rel="noopener">${esc(W.study || "Study with Kyro")}</a>` : ""}</div>
         </article>`).join("")}</div>
       <div class="klc-more">
