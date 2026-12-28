@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Ron Tate, founder of Koach Learn</title>
-<meta name="description" content="Why Ron Tate built Koach Learn: from the 2024 World Without Hunger summit, as a representative of the DRC, to Cairo, and back to help. How a free pilot works for organizations.">
+<title>About the founders of Koach Learn</title>
+<meta name="description" content="The founders of Koach Learn, Ron Tate and Cairo Eubanks: why Koach Learn was built, and how a free pilot works for organizations.">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -15,38 +15,44 @@
   a{color:var(--red)}
   .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--cream);border-bottom:1px solid var(--line);flex-wrap:wrap}
   .top img{width:200px;height:72px;object-fit:cover;display:block} /* the logo file is a big square with space around it: show just the logo */
-  .top nav{display:flex;gap:18px;flex-wrap:wrap}
+  .top nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
   .top nav a{color:var(--ink);text-decoration:none;font-weight:500}
   .top nav a:hover{color:var(--red)}
+  .top select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:44px}
   main{max-width:960px;margin:0 auto;padding:40px 24px 56px}
   .hero{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center}
+  .hero + .hero{margin-top:44px}
+  .hero.long{align-items:start}
   .photo{width:220px;height:220px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.15)}
   .photo img{width:100%;height:100%;object-fit:cover}
   .eyebrow{color:var(--red);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin:0}
-  h1{font-size:44px;line-height:1.1;margin:6px 0 10px}
+  .over{text-align:center;margin:0 0 28px;font-size:30px;font-weight:900;color:var(--ink)}
+  h1,.name{font-size:44px;line-height:1.1;margin:6px 0 10px}
   .tag{font-size:20px;color:var(--muted);margin:0 0 18px}
-  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px;margin:4px 8px 4px 0}
+  .bio{margin:0;font-size:18px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px;margin-block:4px;margin-inline-end:8px}
   .btn.solid{background:var(--red);color:#fff}
   .btn.line{border:2px solid var(--red);color:var(--red);background:#fff}
-  blockquote{margin:44px 0;padding:28px 32px;background:#fff;border-left:6px solid var(--red);border-radius:12px;font-size:22px;line-height:1.5}
+  blockquote{margin:44px 0;padding:28px 32px;background:#fff;border-inline-start:6px solid var(--red);border-radius:12px;font-size:22px;line-height:1.5}
+  blockquote p{margin:0}
   blockquote cite{display:block;margin-top:12px;font-size:16px;font-style:normal;color:var(--muted);font-weight:500}
   h2{font-size:30px;color:var(--red);margin:48px 0 12px}
   .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;padding:0;list-style:none;margin:0}
   .facts li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .facts b{display:block;font-size:17px;margin-bottom:4px}
   .steps{counter-reset:s;padding:0;list-style:none;margin:0;display:grid;gap:12px}
-  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 70px;position:relative}
-  .steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding-block:16px;padding-inline:70px 18px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;inset-inline-start:18px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
   .steps b{display:block}
   .promise{margin-top:28px;background:#fff7f7;border:2px solid var(--red);border-radius:16px;padding:22px 26px}
   .promise h3{margin:0 0 8px;font-size:22px}
-  .promise ul{margin:0;padding-left:20px}
+  .promise ul{margin:0;padding-inline-start:20px}
   .note{color:var(--muted);font-size:15px}
   .tagline{margin:40px 0 0;text-align:center;font-size:30px;font-weight:900;line-height:1.3;color:var(--red)}
   @media (max-width:700px){.tagline{font-size:23px}}
   .story{margin-top:44px;background:#fff;border-radius:16px;padding:30px 34px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.05);font-size:19px}
   .story h2{margin:0 0 14px}
-  .story .vow{font-size:24px;font-weight:700;color:var(--red);border-left:6px solid var(--red);padding:6px 0 6px 18px;margin:24px 0}
+  .story .vow{font-size:24px;font-weight:700;color:var(--red);border-inline-start:6px solid var(--red);padding-block:6px;padding-inline-start:18px;margin:24px 0}
   .story .close{font-size:22px;font-weight:900;margin:26px 0 6px}
   .story .sign{color:var(--muted);font-weight:500;margin:0}
   dialog#mailbox{border:0;border-radius:18px;padding:28px 28px 20px;max-width:440px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:inherit;color:var(--ink)}
@@ -55,7 +61,7 @@
   dialog#mailbox .addr{margin:0 0 18px;font-size:19px;font-weight:700}
   dialog#mailbox .choices{display:flex;flex-direction:column;gap:10px}
   dialog#mailbox .choices .btn{margin:0;text-align:center;font:inherit;font-weight:700;cursor:pointer;font-size:17px}
-  dialog#mailbox .x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
+  dialog#mailbox .x{position:absolute;inset-inline-end:12px;top:8px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
   dialog#mailbox .copied{min-height:1.4em;margin:10px 0 0;color:#06753f;font-weight:700}
   @media (max-width:700px){.story{padding:22px;font-size:17px}.story .vow{font-size:20px}.story .close{font-size:19px}}
   .contact{margin-top:40px;background:var(--red);color:#fff;border-radius:16px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
@@ -65,8 +71,10 @@
   footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
   @media (max-width:700px){
     .hero{grid-template-columns:1fr;text-align:center;gap:20px}
+    .hero.long .bio{text-align:start;font-size:17px}
     .photo{width:170px;height:170px;font-size:56px;margin:0 auto}
-    h1{font-size:34px}
+    h1,.name{font-size:34px}
+    .over{font-size:24px}
     blockquote{font-size:19px;padding:22px}
     main{padding:28px 16px 44px}
     .top{padding:12px 16px}
@@ -75,93 +83,127 @@
 </head>
 <body>
 <header class="top">
-  <a href="/"><img src="/logo.png" alt="Koach Learn home"></a>
-  <nav><a href="/">Home</a><a href="/courses/">Courses</a><a href="/courses/prices.html">Prices</a><a href="#ask" data-ask="">Ask a question</a></nav>
+  <a href="/"><img src="/logo.png" alt="Koach Learn"></a>
+  <nav><a href="/" data-t="navHome">Home</a><a href="/courses/" data-t="navCourses">Courses</a><a href="/courses/prices.html" data-t="navPrices">Prices</a><a href="#ask" data-ask="" data-t="navAsk">Ask a question</a><select id="lang" aria-label="Language"></select></nav>
 </header>
 <main>
-  <section class="hero">
-    <div class="photo"><img src="/about/ron-tate.jpg" alt="Ron Tate, founder of Koach Learn" width="480" height="480"></div>
+  <h1 class="over" data-t="founders">Meet the founders</h1>
+
+  <section class="hero" aria-label="Ron Tate">
+    <div class="photo"><img src="/about/ron-tate.jpg" alt="Ron Tate" width="480" height="480"></div>
     <div>
-      <p class="eyebrow">Meet the founder</p>
-      <h1>Ron Tate</h1>
-      <p class="tag">A coach at heart, a teacher by profession, a builder by instinct.</p>
-      <a class="btn solid" href="https://www.linkedin.com/in/ron-tate-abb31234/" target="_blank" rel="noopener">Ron on LinkedIn</a>
-      <a class="btn line mail" href="mailto:koachlearn@gmail.com?subject=Hello%20Ron" data-subject="Hello Ron">Email Ron</a>
+      <p class="eyebrow" data-t="founder">Founder</p>
+      <h2 class="name" style="color:var(--ink)" dir="ltr">Ron Tate</h2>
+      <p class="tag" data-t="ronTag">A coach at heart, a teacher by profession, a builder by instinct.</p>
+      <a class="btn solid" href="https://www.linkedin.com/in/ron-tate-abb31234/" target="_blank" rel="noopener" data-t="ronLinkedIn">Ron on LinkedIn</a>
+      <a class="btn line mail" href="mailto:koachlearn@gmail.com?subject=Hello%20Ron" data-subject="Hello Ron" data-t="emailRon">Email Ron</a>
     </div>
   </section>
 
-  <p class="tagline">No one should be left behind because no one showed them how.</p>
-
-  <section class="story" aria-labelledby="story">
-    <h2 id="story">Why I built Koach Learn</h2>
-    <p>In 2024 I went to the World Without Hunger summit as a representative of the Democratic Republic of the Congo. I was simply there to observe, with the goal of partnership and collaboration.</p>
-    <p>What I found was a serious need for technology education, training and technology as a whole, and I represent all three. I thought it was some sort of joke being played on me. Each leader who came on that stage said some variation of the same needs.</p>
-    <p class="vow">In that moment I said: I'm coming back, but to help, not as an observer.</p>
-    <p>A few months later I was asked to go to Cairo, Egypt, to speak on AI in education. Those moments forced my mind to build Koach Learn, and now Kyro: to teach and tutor, and to be a resource that lets the people of Africa compete in this global marketplace, with the skills and training that open up the mind and imagination for our youth and their families.</p>
-    <p class="close">This is why Africa. This is why our families. And this is why we now have Koach Learn, powered by Kyro.</p>
-    <p class="sign">Ron Tate, founder of Koach Learn</p>
+  <section class="hero long" aria-label="Cairo Eubanks">
+    <div class="photo"><img src="/about/cairo-eubanks.jpg" alt="Cairo Eubanks" width="480" height="480"></div>
+    <div>
+      <p class="eyebrow" data-t="founderF">Founder</p>
+      <h2 class="name" style="color:var(--ink)" dir="ltr">Cairo Eubanks</h2>
+      <p class="bio" data-t="bio">Cairo Eubanks is an award-winning pageant queen and civil society advocate who builds bridges between grassroots communities and intergovernmental organizations. She previously served as Chair of the UN DGC Civil Society Youth Representative Steering Committee and as intergenerational and youth subcommittee co-chair of the 2024 UN Civil Society Conference. She is currently the Youth Representative for Generations United to the UN and co-lead of TogetherForSDGs, a global intergenerational hub and initiative. Cairo recently served as a 2026 TEDxMiramar Youth Speaker Coach. As CEO of CairoSpeaks/CairoWrites, she provides strategic consulting, business development, and executive support for businesses and nonprofits, advancing sustainable, intergenerational leadership worldwide.</p>
+    </div>
   </section>
 
-  <blockquote>“I've spent my life coaching, teaching, and helping people see what they can do. I want to help people who have the ability and the drive but haven't had consistent access to training, technology, or someone who will show them the next step. I build programs around the lives people actually live, so they can gain a skill, earn a credential, get a job, and have more choices about what comes next.”<cite>Ron Tate, founder of Koach Learn</cite></blockquote>
+  <p class="tagline" data-t="tagline">No one should be left behind because no one showed them how.</p>
 
-  <h2>25 years of helping people take the next step</h2>
+  <section class="story" aria-labelledby="story">
+    <h2 id="story" data-t="storyH">Why we built Koach Learn</h2>
+    <p data-t="s1">In 2024 Cairo and I went to the World Without Hunger summit as representatives of the Democratic Republic of the Congo and of the UN. We were simply there to observe, with the goal of partnership and collaboration.</p>
+    <p data-t="s2">What we found was a serious need for technology education, training and technology as a whole, and we represent all three. We thought it was some sort of joke being played on us. Each leader who came on that stage said some variation of the same needs.</p>
+    <p class="vow" data-t="vow">In that moment we said: we're coming back, but to help, not as observers.</p>
+    <p data-t="s3">A few months later we were asked to go to Cairo, Egypt, to speak on AI in education. Those moments forced our minds to build Koach Learn, and now Kyro: to teach and tutor, and to be a resource that lets the people of Africa compete in this global marketplace, with the skills and training that open up the mind and imagination for our youth and their families.</p>
+    <p class="close" data-t="close">This is why Africa. This is why our families. And this is why we now have Koach Learn, powered by Kyro.</p>
+    <p class="sign" data-t="sign">Ron Tate and Cairo Eubanks, founders of Koach Learn</p>
+  </section>
+
+  <blockquote><p data-t="quote">“We've spent our lives coaching, teaching, and helping people see what they can do. We want to help people who have the ability and the drive but haven't had consistent access to training, technology, or someone who will show them the next step. We build programs around the lives people actually live, so they can gain a skill, earn a credential, get a job, and have more choices about what comes next.”</p><cite data-t="signRon">Ron Tate, founder of Koach Learn</cite></blockquote>
+
+  <h2 data-t="yearsH">25 years of helping people take the next step</h2>
   <ul class="facts">
-    <li><b>Technology education and workforce training</b>More than 25 years of it.</li>
-    <li><b>Five Unitek College campuses</b>Led technology education across all five.</li>
-    <li><b>Built for working adults</b>Asked how a working adult could realistically fit school into their life, and pushed for a three-month program with credentials earned along the way.</li>
-    <li><b>Founder of KoachIT</b>And the builder of Koach Learn.</li>
-    <li><b>People Working Together, Sacramento</b>Leads technology innovation and training there today. Koach Learn is Ron's own project.</li>
-    <li><b>Laptops for Oakland students</b>Found laptops for Oakland students heading to college.</li>
+    <li><b data-t="f1t">Technology education and workforce training</b><span data-t="f1d">More than 25 years of it.</span></li>
+    <li><b data-t="f2t">Five Unitek College campuses</b><span data-t="f2d">Led technology education across all five.</span></li>
+    <li><b data-t="f3t">Built for working adults</b><span data-t="f3d">Asked how a working adult could realistically fit school into their life, and pushed for a three-month program with credentials earned along the way.</span></li>
+    <li><b data-t="f4t">Founder of KoachIT</b><span data-t="f4d">And the builder of Koach Learn.</span></li>
+    <li><b data-t="f5t">People Working Together, Sacramento</b><span data-t="f5d">Leads technology innovation and training there today. Koach Learn is separate from that job.</span></li>
+    <li><b data-t="f6t">Laptops for Oakland students</b><span data-t="f6d">Found laptops for Oakland students heading to college.</span></li>
   </ul>
 
-  <h2>Why Koach Learn is built this way</h2>
-  <p>Opportunity too often depends on what people can afford, how much time they can spare, and whether someone is there to guide them. Ron built Koach Learn, and Kyro, its voice tutor, for the people that leaves out:</p>
+  <h2 data-t="whyH">Why Koach Learn is built this way</h2>
+  <p data-t="whyP">Opportunity too often depends on what people can afford, how much time they can spare, and whether someone is there to guide them. We built Koach Learn, and Kyro, its voice tutor, for the people that leaves out:</p>
   <ul>
-    <li><b>332 practical courses, each in 10 languages:</b> English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic.</li>
-    <li><b>Learn by listening and talking.</b> Kyro talks each learner through a course, one step at a time, so people who struggle to read can still learn.</li>
-    <li><b>On the phone people already have,</b> in whatever time their life allows, with certificates along the way.</li>
+    <li><b data-t="l1b">332 practical courses, each in 10 languages:</b> <span data-t="l1t">English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic.</span></li>
+    <li><b data-t="l2b">Learn by listening and talking.</b> <span data-t="l2t">Kyro talks each learner through a course, one step at a time, so people who struggle to read can still learn.</span></li>
+    <li><b data-t="l3b">On the phone people already have,</b> <span data-t="l3t">in whatever time their life allows, with certificates along the way.</span></li>
   </ul>
-  <p class="note">To be open with you: the Hausa, Yoruba, Igbo and Amharic courses are a machine-made first version that improves with learners' feedback. Kyro can explain anything unclear in simpler words, or in English.</p>
+  <p class="note" data-t="note">To be open with you: the Hausa, Yoruba, Igbo and Amharic courses are a machine-made first version that improves with learners' feedback. Kyro can explain anything unclear in simpler words, or in English.</p>
 
-  <h2 id="pilot">For organizations: how a free pilot works</h2>
+  <h2 id="pilot" data-t="pilotH">For organizations: how a free pilot works</h2>
   <ol class="steps">
-    <li><b>We talk for 15 minutes.</b>You tell us who you serve and what they need to learn.</li>
-    <li><b>You choose up to 25 learners.</b>We point them to the courses that fit, in their language. Each learner takes one course.</li>
-    <li><b>Each learner has 14 days to finish their course,</b>on their own phone, with Kyro guiding them by voice, through the final test and certificate.</li>
-    <li><b>You see their progress the whole time:</b>when each learner studied, for how long, what they finished, their test scores and their certificates. At the end you get a short report.</li>
+    <li><b data-t="p1b">We talk for 15 minutes.</b><span data-t="p1t">You tell us who you serve and what they need to learn.</span></li>
+    <li><b data-t="p2b">You choose up to 25 learners.</b><span data-t="p2t">We point them to the courses that fit, in their language. Each learner takes one course.</span></li>
+    <li><b data-t="p3b">Each learner has 14 days to finish their course,</b><span data-t="p3t">on their own phone, with Kyro guiding them by voice, through the final test and certificate.</span></li>
+    <li><b data-t="p4b">You see their progress the whole time:</b><span data-t="p4t">when each learner studied, for how long, what they finished, their test scores and their certificates. At the end you get a short report.</span></li>
   </ol>
-  <p><a class="btn solid" href="/pilot/">Watch how the pilot works (videos in 10 languages)</a></p>
+  <p><a class="btn solid" href="/pilot/" data-t="watch">Watch how the pilot works (videos in 10 languages)</a></p>
   <div class="promise">
-    <h3>Our promise</h3>
+    <h3 data-t="promiseH">Our promise</h3>
     <ul>
-      <li>The pilot is free. There is nothing to pay and nothing to install.</li>
-      <li>We will never ask you or your learners for money, bank or card details, passwords, or ID numbers.</li>
-      <li>If you ever receive a message in Koach Learn's name that asks for any of these, it did not come from us.</li>
-      <li>If you'd rather not hear from us, say so once and we won't write again.</li>
+      <li data-t="pr1">The pilot is free. There is nothing to pay and nothing to install.</li>
+      <li data-t="pr2">We will never ask you or your learners for money, bank or card details, passwords, or ID numbers.</li>
+      <li data-t="pr3">If you ever receive a message in Koach Learn's name that asks for any of these, it did not come from us.</li>
+      <li data-t="pr4">If you'd rather not hear from us, say so once and we won't write again.</li>
     </ul>
   </div>
 
   <section class="contact">
-    <div><h2>Talk with Ron</h2><p>koachlearn@gmail.com · <a href="tel:+12095653329" style="color:#fff">+1 (209) 565-3329</a></p></div>
-    <a class="btn mail" href="mailto:koachlearn@gmail.com?subject=Koach%20Learn%20pilot" data-subject="Koach Learn pilot">Ask about a pilot</a>
+    <div><h2 data-t="talkH">Talk with Ron</h2><p><span dir="ltr">koachlearn@gmail.com</span> · <a href="tel:+12095653329" style="color:#fff" dir="ltr">+1 (209) 565-3329</a></p></div>
+    <a class="btn mail" href="mailto:koachlearn@gmail.com?subject=Koach%20Learn%20pilot" data-subject="Koach Learn pilot" data-t="askPilot">Ask about a pilot</a>
   </section>
 </main>
 <!-- Email choices (4 Dec 2026): a plain mailto link opens the computer's own mail app, which on many computers is an app nobody set up (Ron hit exactly this).
      So the email buttons open this box instead: write in Gmail, use your own mail app, or copy the address. Without JavaScript the buttons stay plain mailto links. -->
 <dialog id="mailbox" aria-labelledby="mailbox-title">
-  <button type="button" class="x" aria-label="Close" data-close>×</button>
-  <h2 id="mailbox-title">Write to Ron</h2>
-  <p class="addr">koachlearn@gmail.com</p>
+  <button type="button" class="x" aria-label="×" data-close>×</button>
+  <h2 id="mailbox-title" data-t="mbTitle">Write to Ron</h2>
+  <p class="addr" dir="ltr">koachlearn@gmail.com</p>
   <div class="choices">
-    <a class="btn solid" id="mb-gmail" target="_blank" rel="noopener">Write in Gmail</a>
-    <a class="btn line" id="mb-app">Use my email app</a>
-    <button type="button" class="btn line" id="mb-copy">Copy the address</button>
+    <a class="btn solid" id="mb-gmail" target="_blank" rel="noopener" data-t="mbGmail">Write in Gmail</a>
+    <a class="btn line" id="mb-app" data-t="mbApp">Use my email app</a>
+    <button type="button" class="btn line" id="mb-copy" data-t="mbCopy">Copy the address</button>
   </div>
   <p class="copied" id="mb-copied" role="status"></p>
-  <p class="note">Prefer to call or text? <a href="tel:+12095653329">+1 (209) 565-3329</a></p>
+  <p class="note"><span data-t="mbCall">Prefer to call or text?</span> <a href="tel:+12095653329" dir="ltr">+1 (209) 565-3329</a></p>
 </dialog>
+<script src="/about/words.js"></script>
 <script>
 (function () {
+  // the reader's language: the one chosen anywhere on the site ("lang"), or else the browser's own
+  var NAMES = { en: "English", es: "Español", fr: "Français", pt: "Português", ar: "العربية", sw: "Kiswahili", ha: "Hausa", yo: "Yorùbá", ig: "Igbo", am: "አማርኛ" };
+  var ALL = window.ABOUT_WORDS || {}, english = {};
+  document.querySelectorAll("[data-t]").forEach(function (n) { english[n.getAttribute("data-t")] = n.textContent; });
+  english.copied = "Copied:"; english.address = "Our address:";
+  var lang = null;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (!NAMES[lang]) { var own = String(navigator.language || "en").toLowerCase().split("-")[0]; lang = NAMES[own] ? own : "en"; }
+  function word(key) { return (ALL[lang] || {})[key] || english[key] || ""; }
+  function show() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = word(n.getAttribute("data-t")); });
+    var prices = document.querySelector('[data-t="navPrices"]'), courses = document.querySelector('[data-t="navCourses"]');
+    prices.href = "/courses/prices.html#lang=" + lang; courses.href = "/courses/#lang=" + lang;
+  }
+  var pick = document.getElementById("lang");
+  Object.keys(NAMES).forEach(function (code) { var o = document.createElement("option"); o.value = code; o.textContent = NAMES[code]; pick.appendChild(o); });
+  pick.value = lang;
+  pick.addEventListener("change", function () { try { localStorage.setItem("lang", pick.value); } catch (e) {} location.reload(); });
+  show();
+
   var box = document.getElementById("mailbox");
   if (!box || typeof box.showModal !== "function") return; // very old browsers: keep the plain mailto links
   var ADDR = "koachlearn@gmail.com", gmail = document.getElementById("mb-gmail"), app = document.getElementById("mb-app"), copied = document.getElementById("mb-copied");
@@ -176,15 +218,15 @@
     });
   });
   document.getElementById("mb-copy").addEventListener("click", function () {
-    function done() { copied.textContent = "Copied: " + ADDR; }
+    function done() { copied.textContent = word("copied") + " " + ADDR; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ADDR).then(done, fallback); else fallback();
-    function fallback() { var t = document.createElement("textarea"); t.value = ADDR; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (err) { copied.textContent = "Our address: " + ADDR; } t.remove(); }
+    function fallback() { var t = document.createElement("textarea"); t.value = ADDR; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (err) { copied.textContent = word("address") + " " + ADDR; } t.remove(); }
   });
   box.addEventListener("click", function (e) { if (e.target === box || e.target.hasAttribute("data-close")) box.close(); });
   [gmail, app].forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { box.close(); }, 300); }); });
 })();
 </script>
-<footer>© Koach Learn · <a href="/">koachlearn.com</a><br>Koach Learn, 4245 West Lane #9202, Stockton, CA 95208, USA</footer>
+<footer>© Koach Learn · <a href="/">koachlearn.com</a><br><span dir="ltr">Koach Learn, 4245 West Lane #9202, Stockton, CA 95208, USA</span></footer>
 <script src="/courses/chat.js" defer></script>
 </body>
 </html>
