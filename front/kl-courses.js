@@ -7,7 +7,7 @@
 // The courses come from the course catalogue (rebuilt every hour from Koach Learn's own course list), so new courses appear here by themselves.
 (() => {
   const CATALOGUE = "/courses/"; // the course list lives on this same website, at koachlearn.com/courses
-  const SIGNIN = "https://www.dashboard.koachlearn.com";
+  const SIGNIN = `${CATALOGUE}account.html`; // Koach Learn's own sign-in (27 December 2026)
   // The courses a new learner starts with get a "Start here" mark. The ONE list lives in koachlearn-catalog's starters.json (served at /courses/starters.json; also read by the course list and Kyro's "help me choose" quiz);
   // if it cannot be read, no course is marked.
   let STARTERS = new Set(); let startersRead = null;
@@ -205,7 +205,7 @@
           <h3>${esc(c.n)}${STARTERS.has(c.g) ? `<span class="klc-badge">${esc(W.starter || "Start here")}</span>` : ""}</h3>
           ${c.s ? `<p class="klc-learn"><b>${esc(W.learn || "You will learn")}:</b> ${esc(c.s)}</p>` : ""}
           <p class="klc-facts">${esc(W.facts || "Taught by voice in your language · Certificate when you pass")}</p>
-          <div class="klc-act"><a class="klc-go" href="${SIGNIN}" target="_blank" rel="noopener">${esc(W.start || "Start this course")}</a>${c.g ? `<a class="klc-kyro" href="${CATALOGUE}learn.html#lang=${lang}&course=${encodeURIComponent(c.g)}">${esc(W.study || "Open the lessons")}</a>` : ""}</div>
+          <div class="klc-act"><a class="klc-go" href="${SIGNIN}">${esc(W.start || "Start this course")}</a>${c.g ? `<a class="klc-kyro" href="${CATALOGUE}learn.html#lang=${lang}&course=${encodeURIComponent(c.g)}">${esc(W.study || "Open the lessons")}</a>` : ""}</div>
         </article>`).join("")}</div>
       <div class="klc-more">
         ${list.length > state.shown ? `<button type="button" class="klc-ghost" data-klc-more>${esc(W.more || "Show more")}</button>` : ""}
@@ -340,8 +340,19 @@
     for (const a of document.querySelectorAll("#root footer a")) if ((a.textContent.trim() === "About Us" || (I18N() && a.textContent.trim() === I18N().t("About Us"))) && a.getAttribute("href") !== "/about/") a.setAttribute("href", "/about/");
   }
 
+  // (27 December 2026) the old course and checkout pages had buttons that did nothing ("Make Payment" took card numbers and went nowhere): the real course list instead
+  const RETIRED = /^\/(enroll(\/.*)?|courses\/[^./]+\/?)$/;
+  // "How to work?" in the footer: the home page's how-it-works part, which is drawn after the page opens
+  let toHow = location.hash === "#meet-kyro";
+  window.addEventListener("hashchange", () => { toHow = location.hash === "#meet-kyro"; route(); });
+  function showHow() {
+    const how = toHow && document.getElementById("meet-kyro");
+    if (how) { toHow = false; setTimeout(() => how.scrollIntoView(), 300); }
+  }
+
   function route(force) {
     const path = location.pathname;
+    if (RETIRED.test(path)) { location.replace(CATALOGUE); return; }
     if (force) { const band = document.getElementById("klc-band"); if (band) band.dataset.lang = ""; }
     renderMenu();
     renderFooterLinks();
@@ -350,7 +361,7 @@
     if (m) { unmount("klc-band"); renderCategory(Number(m[1])); return; }
     unmount("klc-courses");
     if (path === "/" || path === "/catalog" || path === "/catalog/") renderBand(); else unmount("klc-band");
-    if (path === "/") renderVideo(); else unmount("klc-video");
+    if (path === "/") { renderVideo(); showHow(); } else unmount("klc-video");
   }
   document.addEventListener("change", e => {
     const sel = e.target.closest && e.target.closest("[data-klc-lang]");
