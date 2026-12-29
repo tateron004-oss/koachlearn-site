@@ -139,6 +139,22 @@
   .klc-band span{opacity:.92}
   .klc-band a{display:inline-block;padding:12px 18px;border-radius:10px;background:#fff;color:#c81e1e;font-weight:700;text-decoration:none;margin:4px 4px 4px 0}
   .klc-band a.klc-alt{background:transparent;color:#fff;border:2px solid #fff}
+  .klc-biz{max-width:1200px;margin:16px auto 24px;padding:24px;box-sizing:border-box;width:calc(100% - 32px);background:#fff;border:2px solid #c81e1e;border-radius:18px;display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:center;color:#1d1d1f;text-align:start}
+  .klc-biz h2{font-size:30px;font-weight:900;line-height:1.2;color:#c81e1e;margin:0 0 10px}
+  .klc-biz p{margin:0 0 10px;font-size:17px;line-height:1.55}
+  .klc-biz ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700}
+  .klc-biz li::before{content:"\\2713  ";color:#c81e1e;white-space:pre}
+  .klc-biz .klc-biz-price b{font-size:26px;color:#c81e1e}
+  .klc-biz .klc-biz-offer{font-size:15px;color:#5b5b66}
+  .klc-biz-act{display:flex;flex-wrap:wrap;gap:10px}
+  .klc-biz-act a{display:inline-block;padding:12px 24px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box}
+  .klc-biz-act a.klc-alt{background:transparent;color:#c81e1e;border:2px solid #c81e1e}
+  .klc-biz-chat{background:#fdf8ee;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .klc-biz-chat small{color:#5b5b66;font-size:13px}
+  .klc-biz-chat p{margin:0;padding:9px 14px;border-radius:14px;max-width:90%;font-size:15px}
+  .klc-biz-chat .q{align-self:flex-end;background:#c81e1e;color:#fff}
+  .klc-biz-chat .a{align-self:flex-start;background:#fff;border:1px solid #e7e1d4}
+  @media (max-width:760px){.klc-biz{grid-template-columns:1fr;padding:16px;gap:12px}.klc-biz h2{font-size:21px}.klc-biz p{font-size:15px;line-height:1.45;margin-bottom:8px}.klc-biz ul{font-size:14px;margin-bottom:8px}.klc-biz .klc-biz-price b{font-size:22px}.klc-biz-chat{padding:12px}.klc-biz-chat p.first{display:none}}
   .klc-video{max-width:1000px;margin:8px auto 48px;padding:0 24px;text-align:center;box-sizing:border-box}
   .klc-video p.klc-tagline{font-size:28px;font-weight:900;line-height:1.3;color:#1d1d1f;margin:0 auto 22px;max-width:820px}
   .klc-video h2{font-size:34px;font-weight:700;color:#c81e1e;margin:0 0 8px}
@@ -226,6 +242,44 @@
     box.dataset.lang = state.lang; box.lang = state.lang; box.dir = isRtl(state.lang) ? "rtl" : "ltr";
     box.innerHTML = `<div><strong>${esc(T("band_title"))}</strong><span>${esc(T("band_text"))}</span></div>
       <div><a href="${CATALOGUE}#lang=${state.lang}" target="_blank" rel="noopener">${esc(T("see_courses"))}</a><a class="klc-alt" href="${CATALOGUE}prices.html#lang=${state.lang}" target="_blank" rel="noopener">${esc(pricesWord(state.lang))}</a><a class="klc-alt" href="#ask" data-ask="choose">${esc(pickWord(state.lang))}</a><a class="klc-alt" href="#ask" data-ask="career">${esc(careerWord(state.lang))}</a></div>`;
+  }
+
+  // ---- home: Kyro for Business, above the opening section, so a business owner sees it without clicking (owner, 28 December 2026) ----
+  // Its words are the business page's own (kyro-for-business/words.js has the other nine languages), so the two never say different things.
+  const BIZ_EN = { h1: "Kyro for Business: a front desk that never misses a customer",
+    intro: "Kyro answers your customers on your own chat page, day and night, in their own language, using only what you tell it. When it doesn't know, it takes a message and emails it to you. Phone answering is coming soon.",
+    c1t: "Answers on your website", c2t: "Takes messages", c3t: "No login, no app", perMonth: " / month", plansSub: "Monthly, no long contract. Cancel any time.",
+    offerB: "Chamber of commerce members: your first month is free.", signUp: "Sign up", faqH: "Common questions", exSub: "An example: a hair salon. The salon and its prices are made up.",
+    q1: "Are you open on Saturday?", a1: "Yes. On Saturday we are open from 9 AM to 6 PM.", q2: "How much is a haircut?", a2: "A haircut costs $25." };
+  let bizLoading = null;
+  function renderBusiness() {
+    const hero = document.querySelector("#root .homepage-body > header");
+    if (!hero) return;
+    const lang = state.lang;
+    if (lang !== "en" && !window.BUSINESS_WORDS) {
+      if (!bizLoading) bizLoading = new Promise(done => { const tag = document.createElement("script"); tag.src = "/kyro-for-business/words.js"; tag.onload = () => done(true); tag.onerror = () => done(false); document.head.appendChild(tag); })
+        .then(ok => { if (ok) route(); else bizLoading = null; });
+      return;
+    }
+    const old = document.getElementById("klc-business");
+    if (old) { if (old.nextElementSibling === hero && old.dataset.lang === lang) return; unmount("klc-business"); }
+    const W = key => (((window.BUSINESS_WORDS || {})[lang]) || {})[key] || BIZ_EN[key];
+    const box = document.createElement("section");
+    box.id = "klc-business"; box.className = "klc-biz"; box.dataset.lang = lang; box.lang = lang; box.dir = isRtl(lang) ? "rtl" : "ltr";
+    box.innerHTML = `<div>
+        <h2>${esc(W("h1"))}</h2>
+        <p>${esc(W("intro"))}</p>
+        <ul>${["c1t", "c2t", "c3t"].map(k => `<li>${esc(W(k))}</li>`).join("")}</ul>
+        <p class="klc-biz-price"><b>$29${esc(W("perMonth"))}</b> · ${esc(W("plansSub"))}</p>
+        <p class="klc-biz-offer">${esc(W("offerB"))}</p>
+        <div class="klc-biz-act"><a href="https://learn.koachlearn.com/business/start?lang=${lang}">${esc(W("signUp"))}</a><a class="klc-alt" href="/kyro-for-business/#questions">${esc(W("faqH"))}</a></div>
+      </div>
+      <div class="klc-biz-chat">
+        <small>${esc(W("exSub"))}</small>
+        <p class="q first">${esc(W("q1"))}</p><p class="a first">${esc(W("a1"))}</p>
+        <p class="q">${esc(W("q2"))}</p><p class="a">${esc(W("a2"))}</p>
+      </div>`;
+    hero.parentNode.insertBefore(box, hero);
   }
 
   // ---- home: the Koach Learn video, right under the opening section ----
@@ -319,7 +373,7 @@
     const words = state.lang !== "en" && window.KL_PAGE_TEXT ? window.KL_PAGE_TEXT[state.lang] : null;
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      if (n.parentElement && n.parentElement.closest("#klc-video,#klc-band,#klc-courses,[data-klc-nav],select")) continue;
+      if (n.parentElement && n.parentElement.closest("#klc-business,#klc-video,#klc-band,#klc-courses,[data-klc-nav],select")) continue;
       const now = n.textContent;
       const orig = WRITTEN.get(n) === now ? ORIGINAL.get(n) : now;
       const key = orig.trim();
@@ -363,7 +417,7 @@
     if (m) { unmount("klc-band"); renderCategory(Number(m[1])); return; }
     unmount("klc-courses");
     if (path === "/" || path === "/catalog" || path === "/catalog/") renderBand(); else unmount("klc-band");
-    if (path === "/") { renderVideo(); showHow(); } else unmount("klc-video");
+    if (path === "/") { renderBusiness(); renderVideo(); showHow(); } else { unmount("klc-video"); unmount("klc-business"); }
   }
   document.addEventListener("change", e => {
     const sel = e.target.closest && e.target.closest("[data-klc-lang]");
@@ -375,7 +429,7 @@
   let last = "";
   setInterval(() => {
     // (the page, whether the footer is there yet, whether our block is still in place, and whether a menu opened since: the phone menu draws its links only when tapped)
-    const key = state.lang + "|" + catalogLinks().length + "|" + location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + Boolean(document.getElementById("klc-video")) +"|" + document.querySelectorAll("[data-klc-nav]").length;
+    const key = state.lang + "|" + catalogLinks().length + "|" + location.pathname + "|" + Boolean(document.querySelector("#root footer")) + "|" + Boolean(document.getElementById("klc-courses") || document.getElementById("klc-band")) + "|" + Boolean(document.getElementById("klc-video")) + "|" + Boolean(document.getElementById("klc-business")) + "|" + document.querySelectorAll("[data-klc-nav]").length;
     if (key !== last) { last = key; route(); }
   }, 400);
 })();
