@@ -30,8 +30,8 @@
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
   .card b{display:block;font-size:18px;margin-bottom:4px}
   .steps{counter-reset:s;padding:0;list-style:none;margin:0;display:grid;gap:12px}
-  .steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 70px;position:relative}
-  .steps>li::before{content:counter(s);position:absolute;left:18px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .steps>li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding-block:16px;padding-inline:70px 18px;position:relative}
+  .steps>li::before{content:counter(s);position:absolute;inset-inline-start:18px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
   .steps b{display:block;font-size:18px}
   .say{display:inline-block;margin:8px 8px 0 0;padding:8px 14px;background:#fff7f7;border:2px solid var(--red);border-radius:999px;font-weight:700}
   .say::before{content:"🎤 "}
@@ -41,7 +41,7 @@
   .plan h3{margin:0;font-size:22px}
   .price{font-size:36px;font-weight:900;color:var(--red);margin:4px 0}
   .price small{font-size:16px;color:var(--muted);font-weight:500}
-  .plan ul{margin:8px 0 0;padding-left:20px}
+  .plan ul{margin:8px 0 0;padding-inline-start:20px}
   .pill{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px}
   .note{color:var(--muted);font-size:15px;margin:10px 0 0}
   .langs{font-size:15px;color:var(--muted);margin:14px 0 0}
@@ -51,7 +51,7 @@
   .plan ul{margin-bottom:14px}
   .offer{background:#fff7f7;border:2px dashed var(--red);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:17px}
   .never li{margin:4px 0}
-  .story{background:#fff;border-left:6px solid var(--red);border-radius:10px;padding:18px 22px;font-size:18px}
+  .story{background:#fff;border-inline-start:6px solid var(--red);border-radius:10px;padding:18px 22px;font-size:18px}
   .story p{margin:0 0 10px}
   .story .who{color:var(--muted);font-size:16px;margin:0}
   .contact{margin-top:44px;background:var(--red);color:#fff;border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
@@ -60,91 +60,169 @@
   .contact a{color:#fff}
   .contact .btn{background:#fff;color:var(--red)}
   footer{text-align:center;color:var(--muted);font-size:14px;padding:24px}
+  .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #lang{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:44px}
+  .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+  .wrote ul{margin:8px 0 0;padding-inline-start:20px}
+  .chat{display:flex;flex-direction:column;gap:8px}
+  .chat p{margin:0;padding:10px 14px;border-radius:14px;max-width:88%}
+  .chat .helper,.chat .step{max-width:100%;padding:0;color:var(--muted);font-size:14px}
+  .chat .step{font-weight:700;margin-top:8px}
+  .chat .q{align-self:flex-end;background:var(--red);color:#fff}
+  .chat .a{align-self:flex-start;background:#f2eee5}
+  .mail{border:2px dashed var(--red)}
+  .mail p{margin:6px 0 0}
+  .faq{display:grid;gap:10px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px}
+  .faq summary{font-weight:700;font-size:18px;padding:14px 0;cursor:pointer}
+  .faq p{margin:0 0 14px}
   @media (max-width:700px){h1{font-size:32px}h2{font-size:26px}main{padding:24px 16px 44px}.top{padding:12px 16px}.top img{width:150px;height:54px}}
 </style>
 </head>
 <body>
 <header class="top">
   <a href="/"><img src="/logo.png" alt="Koach Learn"></a>
-  <a class="btn line" href="https://learn.koachlearn.com/business/start">Sign up</a>
+  <div class="tools"><select id="lang" aria-label="Language"></select><a class="btn line join" href="https://learn.koachlearn.com/business/start" data-t="signUp">Sign up</a></div>
 </header>
 <main>
-  <p class="tagline">No one should be left behind because no one showed them how.</p>
-  <h1>Kyro for Business: a front desk that never misses a customer</h1>
-  <p class="intro">Kyro answers your customers on your own chat page, day and night, in their own language, using only what you tell it. When it doesn't know, it takes a message and emails it to you. Phone answering is coming soon.</p>
-  <div class="jump"><a class="btn solid" href="https://learn.koachlearn.com/business/start">Sign up</a><a class="btn line" href="#plans">See the plans</a><a class="btn line" href="#chambers">For chambers of commerce</a></div>
-  <p class="langs">Sign up in your language: <a href="https://learn.koachlearn.com/business/start?lang=en" lang="en">English</a> · <a href="https://learn.koachlearn.com/business/start?lang=es" lang="es">Español</a> · <a href="https://learn.koachlearn.com/business/start?lang=fr" lang="fr">Français</a> · <a href="https://learn.koachlearn.com/business/start?lang=pt" lang="pt">Português</a> · <a href="https://learn.koachlearn.com/business/start?lang=sw" lang="sw">Kiswahili</a> · <a href="https://learn.koachlearn.com/business/start?lang=ha" lang="ha">Hausa</a> · <a href="https://learn.koachlearn.com/business/start?lang=ar" lang="ar">العربية</a> · <a href="https://learn.koachlearn.com/business/start?lang=am" lang="am">አማርኛ</a> · <a href="https://learn.koachlearn.com/business/start?lang=yo" lang="yo">Yorùbá</a> · <a href="https://learn.koachlearn.com/business/start?lang=ig" lang="ig">Igbo</a></p>
+  <p class="tagline" data-t="tagline">No one should be left behind because no one showed them how.</p>
+  <h1 data-t="h1">Kyro for Business: a front desk that never misses a customer</h1>
+  <p class="intro" data-t="intro">Kyro answers your customers on your own chat page, day and night, in their own language, using only what you tell it. When it doesn't know, it takes a message and emails it to you. Phone answering is coming soon.</p>
+  <div class="jump"><a class="btn solid join" href="https://learn.koachlearn.com/business/start" data-t="signUp">Sign up</a><a class="btn line" href="#example" data-t="seeExample">See an example</a><a class="btn line" href="#plans" data-t="seePlans">See the plans</a><a class="btn line" href="#questions" data-t="faqH">Common questions</a><a class="btn line" href="#chambers" data-t="chH">For chambers of commerce</a></div>
 
   <section>
-    <h2>What it does for you</h2>
-    <p class="sub">Small businesses lose customers when nobody answers. Kyro answers.</p>
+    <h2 data-t="whatH">What it does for you</h2>
+    <p class="sub" data-t="whatSub">Small businesses lose customers when nobody answers. Kyro answers.</p>
     <div class="grid">
-      <div class="card"><b>Answers on your website</b>A chat page with your own link. Customers ask, Kyro answers from what you wrote, in Spanish, Arabic, Swahili, French and more.</div>
-      <div class="card"><b>Takes messages</b>When Kyro doesn't know, it takes the customer's name, contact and message and emails them to you.</div>
-      <div class="card"><b>No login, no app</b>You fill in one short form. No password, and your customers never sign in.</div>
-      <div class="card"><b>Answers your phone (coming soon)</b>A business number that Kyro picks up. We will open it when it has passed our tests.</div>
+      <div class="card"><b data-t="c1t">Answers on your website</b><span data-t="c1d">A chat page with your own link. Customers ask, Kyro answers from what you wrote, in Spanish, Arabic, Swahili, French and more.</span></div>
+      <div class="card"><b data-t="c2t">Takes messages</b><span data-t="c2d">When Kyro doesn't know, it takes the customer's name, contact and message and emails them to you.</span></div>
+      <div class="card"><b data-t="c3t">No login, no app</b><span data-t="c3d">You fill in one short form. No password, and your customers never sign in.</span></div>
+      <div class="card"><b data-t="c4t">Answers your phone (coming soon)</b><span data-t="c4d">A business number that Kyro picks up. We will open it when it has passed our tests.</span></div>
+    </div>
+  </section>
+
+  <section id="example">
+    <h2 data-t="exH">See it in action</h2>
+    <p class="sub" data-t="exSub">An example: a hair salon. The salon and its prices are made up.</p>
+    <div class="demo">
+      <div class="card wrote">
+        <b data-t="exWroteH">What the owner wrote</b>
+        <ul><li data-t="exW1">Open Tuesday to Saturday, 9 AM to 6 PM.</li><li data-t="exW2">A haircut costs $25.</li><li data-t="exW3">Walk-ins are welcome when a chair is free.</li></ul>
+      </div>
+      <div class="card chat">
+        <b data-t="exChatH">What a customer sees</b>
+        <p class="helper" data-t="helper">This is an automatic helper, not a person. It only knows what the business has written down, so it can be out of date.</p>
+        <p class="q" data-t="q1">Are you open on Saturday?</p>
+        <p class="a" data-t="a1">Yes. On Saturday we are open from 9 AM to 6 PM.</p>
+        <p class="q" data-t="q2">How much is a haircut?</p>
+        <p class="a" data-t="a2">A haircut costs $25.</p>
+        <p class="q" data-t="q3">Do you do wedding makeup?</p>
+        <p class="a" data-t="noAnswer">I do not have an answer to that. I only know what this business has written down. You can leave a message below and they will reply.</p>
+        <p class="step" data-t="exLeaveH">The customer leaves a message</p>
+        <p class="q" data-t="msg">I need makeup for a wedding on June 12. My name is Sam.</p>
+        <p class="a" data-t="sent">Your message was sent. They will be in touch.</p>
+      </div>
+      <div class="card mail">
+        <b data-t="exOwnerH">The owner gets an email</b>
+        <p data-t="exMail">New message from Sam: makeup for a wedding on June 12.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>How it works</h2>
+    <h2 data-t="howH">How it works</h2>
     <ol class="steps">
-      <li><b>Fill in one form</b>Your business name, your email, and a few questions about what you do, your hours and your prices.</li>
-      <li><b>Pay by card on a secure page</b>Cancel any time.</li>
-      <li><b>Share your chat link</b>It comes to your email. Put it on your website, Google listing and social pages.</li>
-      <li><b>Get your messages by email</b>To change your answers or cancel, open the private links in your welcome email.</li>
+      <li><b data-t="h1t">Fill in one form</b><span data-t="h1d">Your business name, your email, and a few questions about what you do, your hours and your prices.</span></li>
+      <li><b data-t="h2t">Pay by card on a secure page</b><span data-t="h2d">Cancel any time.</span></li>
+      <li><b data-t="h3t">Share your chat link</b><span data-t="h3d">It comes to your email. Put it on your website, Google listing and social pages.</span></li>
+      <li><b data-t="h4t">Get your messages by email</b><span data-t="h4d">To change your answers or cancel, open the private links in your welcome email.</span></li>
     </ol>
   </section>
 
   <section>
-    <h2>What Kyro will never do</h2>
+    <h2 data-t="neverH">What Kyro will never do</h2>
     <ul class="never">
-      <li>Pretend to be a person. It tells every customer it is an automatic helper.</li>
-      <li>Make up a price, a time, an offer or a promise. It only says what you wrote down.</li>
-      <li>Take payments, card numbers or passwords, or give medical, legal or money advice.</li>
+      <li data-t="n1">Pretend to be a person. It tells every customer it is an automatic helper.</li>
+      <li data-t="n2">Make up a price, a time, an offer or a promise. It only says what you wrote down.</li>
+      <li data-t="n3">Take payments, card numbers or passwords, or give medical, legal or money advice.</li>
     </ul>
   </section>
 
   <section id="plans">
-    <h2>Plans</h2>
-    <p class="sub">Monthly, no long contract. Cancel any time.</p>
-    <p class="offer"><b>Chamber of commerce members: your first month is free.</b> Nothing is charged for 30 days, and if you cancel before then you pay nothing. One free month per business. Tick the chamber box on the sign-up form and name your chamber.</p>
+    <h2 data-t="plansH">Plans</h2>
+    <p class="sub" data-t="plansSub">Monthly, no long contract. Cancel any time.</p>
+    <p class="offer"><b data-t="offerB">Chamber of commerce members: your first month is free.</b> <span data-t="offer">Nothing is charged for 30 days, and if you cancel before then you pay nothing. One free month per business. Tick the chamber box on the sign-up form and name your chamber.</span></p>
     <div class="plans">
-      <div class="plan best"><h3>Web Chat</h3><div class="price">$29<small> / month</small></div><ul><li>AI answers on your chat page</li><li>Messages sent to your email</li></ul><a class="btn solid" href="https://learn.koachlearn.com/business/start">Sign up</a></div>
-      <div class="plan soon"><span class="pill">Coming soon</span><h3>Starter</h3><div class="price">$99<small> / month</small></div><ul><li>Everything in Web Chat</li><li>Phone front desk</li><li>100 phone minutes a month</li><li>1 business number</li></ul></div>
-      <div class="plan soon"><span class="pill">Coming soon</span><h3>Business</h3><div class="price">$249<small> / month</small></div><ul><li>Everything in Web Chat</li><li>Phone front desk</li><li>500 phone minutes a month</li><li>1 business number</li></ul></div>
-      <div class="plan soon"><span class="pill">Coming soon</span><h3>Pro</h3><div class="price">$499<small> / month</small></div><ul><li>Everything in Web Chat</li><li>Phone front desk</li><li>1,500 phone minutes a month</li><li>2 business numbers</li></ul></div>
+      <div class="plan best"><h3>Web Chat</h3><div class="price">$29<small data-t="perMonth"> / month</small></div><ul><li data-t="li1">AI answers on your chat page</li><li data-t="li2">Messages sent to your email</li></ul><a class="btn solid join" href="https://learn.koachlearn.com/business/start" data-t="signUp">Sign up</a></div>
+      <div class="plan soon"><span class="pill" data-t="soon">Coming soon</span><h3>Starter</h3><div class="price">$99<small data-t="perMonth"> / month</small></div><ul><li data-t="li3">Everything in Web Chat</li><li data-t="li4">Phone front desk</li><li data-t="m100">100 phone minutes a month</li><li data-t="num1">1 business number</li></ul></div>
+      <div class="plan soon"><span class="pill" data-t="soon">Coming soon</span><h3>Business</h3><div class="price">$249<small data-t="perMonth"> / month</small></div><ul><li data-t="li3">Everything in Web Chat</li><li data-t="li4">Phone front desk</li><li data-t="m500">500 phone minutes a month</li><li data-t="num1">1 business number</li></ul></div>
+      <div class="plan soon"><span class="pill" data-t="soon">Coming soon</span><h3>Pro</h3><div class="price">$499<small data-t="perMonth"> / month</small></div><ul><li data-t="li3">Everything in Web Chat</li><li data-t="li4">Phone front desk</li><li data-t="m1500">1,500 phone minutes a month</li><li data-t="num2">2 business numbers</li></ul></div>
     </div>
-    <p class="note">The phone plans are not open yet. When they are: extra phone minutes are $0.35 each, and the phone answers in English, or one other language you choose. The web chat answers in your customer's language.</p>
+    <p class="note" data-t="planNote">The phone plans are not open yet. When they are: extra phone minutes are $0.35 each, and the phone answers in English, or one other language you choose. The web chat answers in your customer's language.</p>
+  </section>
+
+  <section id="questions">
+    <h2 data-t="faqH">Common questions</h2>
+    <div class="faq">
+      <details><summary data-t="fq1">Do I need a website?</summary><p data-t="fa1">No. You get your own chat page with its own link. Send it to customers by text, or add it to Google and social pages. If you have a website, put the link there too.</p></details>
+      <details><summary data-t="fq2">Do my customers need an app or a password?</summary><p data-t="fa2">No. They open your link and type their question.</p></details>
+      <details><summary data-t="fq3">What languages can my customers use?</summary><p data-t="fa3">English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic. Kyro answers in the language the customer writes in, and sometimes shows your words just as you wrote them. Like any automatic helper, it can make mistakes.</p></details>
+      <details><summary data-t="fq4">What if Kyro does not know the answer?</summary><p data-t="fa4">It says so and offers to take a message. The message is emailed to you.</p></details>
+      <details><summary data-t="fq5">Can I change my prices or hours later?</summary><p data-t="fa5">Yes. Your welcome email has a private link. Open it, change your answers and save.</p></details>
+      <details><summary data-t="fq6">How do I cancel?</summary><p data-t="fa6">Your welcome email has a private cancel link. The plan stops at the end of the time you already paid for.</p></details>
+      <details><summary data-t="fq7">Do I need a computer?</summary><p data-t="fa7">No. You can sign up and make changes on a phone.</p></details>
+      <details><summary data-t="fq8">Can it take orders or payments?</summary><p data-t="fa8">No. It answers questions and takes messages. It never asks for card numbers or passwords.</p></details>
+      <details><summary data-t="fq9">Can it answer my phone?</summary><p data-t="fa9">Not yet. Phone answering is coming soon.</p></details>
+    </div>
   </section>
 
   <section>
-    <h2>Why we built it</h2>
+    <h2 data-t="whyH">Why we built it</h2>
     <div class="story">
-      <p>In 2024, as representatives of the DRC at the World Without Hunger summit, we heard leader after leader name the same needs: technology education, training and technology itself. We said we'd come back to help, not to observe, and that is why we built Koach Learn, powered by Kyro.</p>
-      <p>We've spent our lives coaching, teaching, and helping people see what they can do.</p>
-      <p class="who">Ron Tate and Cairo Eubanks, founders of Koach Learn. Ron: more than 25 years in technology education and workforce training. Cairo: an award-winning pageant queen and civil society advocate.</p>
+      <p data-t="w1">In 2024, as representatives of the DRC at the World Without Hunger summit, we heard leader after leader name the same needs: technology education, training and technology itself. We said we'd come back to help, not to observe, and that is why we built Koach Learn, powered by Kyro.</p>
+      <p data-t="w2">We've spent our lives coaching, teaching, and helping people see what they can do.</p>
+      <p class="who" data-t="who">Ron Tate and Cairo Eubanks, founders of Koach Learn. Ron: more than 25 years in technology education and workforce training. Cairo: an award-winning pageant queen and civil society advocate.</p>
     </div>
-    <p class="note">Kyro for Business is for the shops, salons, repair shops and restaurants in our communities that can't pay for a full-time front desk, but can't afford to miss a customer either.</p>
+    <p class="note" data-t="whoNote">Kyro for Business is for the shops, salons, repair shops and restaurants in our communities that can't pay for a full-time front desk, but can't afford to miss a customer either.</p>
   </section>
 
   <section id="chambers">
-    <h2>For chambers of commerce</h2>
-    <p class="sub">Bring Kyro for Business to your members.</p>
+    <h2 data-t="chH">For chambers of commerce</h2>
+    <p class="sub" data-t="chSub">Bring Kyro for Business to your members.</p>
     <div class="grid">
-      <div class="card"><b>A short talk at your member meeting</b>We show Kyro answering a real chat page, live, in 15 minutes.</div>
-      <div class="card"><b>Hands-on setup for members</b>We help each member business that signs up fill in the form and share its chat link.</div>
-      <div class="card"><b>A handout for every member</b>A one-page sheet with the plans and how to start.</div>
-      <div class="card"><b>The first month free</b>Every member business gets its first 30 days free.</div>
+      <div class="card"><b data-t="c5t">A short talk at your member meeting</b><span data-t="c5d">We show Kyro answering a real chat page, live, in 15 minutes.</span></div>
+      <div class="card"><b data-t="c6t">Hands-on setup for members</b><span data-t="c6d">We help each member business that signs up fill in the form and share its chat link.</span></div>
+      <div class="card"><b data-t="c7t">A handout for every member</b><span data-t="c7d">A one-page sheet with the plans and how to start.</span></div>
+      <div class="card"><b data-t="c8t">The first month free</b><span data-t="c8d">Every member business gets its first 30 days free.</span></div>
     </div>
   </section>
 
   <section class="contact" id="start">
-    <div><h2>Get started</h2><p>Need help? <a href="mailto:koachlearn@gmail.com?subject=Kyro%20for%20Business">koachlearn@gmail.com</a> · <a href="tel:+12095653329">+1 (209) 565-3329</a></p></div>
-    <a class="btn" href="https://learn.koachlearn.com/business/start">Sign up</a>
+    <div><h2 data-t="startH">Get started</h2><p><span data-t="help">Need help?</span> <a href="mailto:koachlearn@gmail.com?subject=Kyro%20for%20Business">koachlearn@gmail.com</a> · <a href="tel:+12095653329" dir="ltr">+1 (209) 565-3329</a></p></div>
+    <a class="btn join" href="https://learn.koachlearn.com/business/start" data-t="signUp">Sign up</a>
   </section>
 </main>
 <footer>© Koach Learn · <a href="/">koachlearn.com</a><br>Koach Learn, 4245 West Lane #9202, Stockton, CA 95208, USA</footer>
+<script src="/kyro-for-business/words.js"></script>
+<script>
+(function () {
+  // the reader's language: a "#lang=" link, the one chosen anywhere on the site, or else the browser's own
+  var NAMES = { en: "English", es: "Español", fr: "Français", pt: "Português", ar: "العربية", sw: "Kiswahili", ha: "Hausa", yo: "Yorùbá", ig: "Igbo", am: "አማርኛ" };
+  var lang = (/[#&]lang=([a-z]{2})/.exec(location.hash) || [])[1] || null;
+  if (!NAMES[lang]) { try { lang = localStorage.getItem("lang"); } catch (e) {} }
+  if (!NAMES[lang]) { var own = String(navigator.language || "en").toLowerCase().split("-")[0]; lang = NAMES[own] ? own : "en"; }
+  var words = (window.BUSINESS_WORDS || {})[lang] || {};
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(function (n) { var w = words[n.getAttribute("data-t")]; if (w) n.textContent = w; });
+  if (words.title) document.title = words.title;
+  document.querySelectorAll("a.join").forEach(function (a) { a.href = "https://learn.koachlearn.com/business/start?lang=" + lang; });
+  var pick = document.getElementById("lang");
+  Object.keys(NAMES).forEach(function (code) { var o = document.createElement("option"); o.value = code; o.textContent = NAMES[code]; pick.appendChild(o); });
+  pick.value = lang;
+  pick.addEventListener("change", function () { try { localStorage.setItem("lang", pick.value); } catch (e) {} history.replaceState(null, "", location.pathname); location.reload(); });
+})();
+</script>
 <script src="/courses/chat.js" defer></script>
 </body>
 </html>
