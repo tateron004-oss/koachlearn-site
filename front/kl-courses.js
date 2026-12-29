@@ -149,6 +149,7 @@
   .klc-biz-act{display:flex;flex-wrap:wrap;gap:10px}
   .klc-biz-act a{display:inline-block;padding:12px 24px;border-radius:10px;background:#c81e1e;color:#fff;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box}
   .klc-biz-act a.klc-alt{background:transparent;color:#c81e1e;border:2px solid #c81e1e}
+  .klc-biz-video{width:100%;align-self:center;border-radius:14px;background:#141414;aspect-ratio:16/9}
   .klc-biz-chat{background:#fdf8ee;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
   .klc-biz-chat small{color:#5b5b66;font-size:13px}
   .klc-biz-chat p{margin:0;padding:9px 14px;border-radius:14px;max-width:90%;font-size:15px}
@@ -246,11 +247,11 @@
 
   // ---- home: Kyro for Business, above the opening section, so a business owner sees it without clicking (owner, 28 December 2026) ----
   // Its words are the business page's own (kyro-for-business/words.js has the other nine languages), so the two never say different things.
-  const BIZ_EN = { h1: "Kyro for Business: a front desk that never misses a customer",
-    intro: "Kyro answers your customers on your own chat page, day and night, in their own language, using only what you tell it. When it doesn't know, it takes a message and emails it to you. Phone answering is coming soon.",
-    c1t: "Answers on your website", c2t: "Takes messages", c3t: "No login, no app", perMonth: " / month", plansSub: "Monthly, no long contract. Cancel any time.",
-    offerB: "Chamber of commerce members: your first month is free.", signUp: "Sign up", faqH: "Common questions", exSub: "An example: a hair salon. The salon and its prices are made up.",
-    q1: "Are you open on Saturday?", a1: "Yes. On Saturday we are open from 9 AM to 6 PM.", q2: "How much is a haircut?", a2: "A haircut costs $25." };
+  const BIZ_EN = { h1: "Kyro for Business: your front desk, marketing help and office helper",
+    intro: "Kyro answers your customers by chat and phone, takes their messages, brings in new customers, books them and keeps your office work in order. Your customers never need an app or a password.",
+    c1t: "Answers chats and calls", c2t: "Takes phone and chat messages", c3t: "Flyers, social posts and offers", c4t: "Online booking and customer list", c5t2: "Quotes, invoices and business plans",
+    perMonth: " / month", from: "From", phoneFrom: "With phone answering: from $99 / month.", plansSub: "Monthly, no long contract. Cancel any time.",
+    offerB: "Chamber of commerce members: your first month is free.", signUp: "Sign up", faqH: "Common questions" };
   let bizLoading = null;
   function renderBusiness() {
     const hero = document.querySelector("#root .homepage-body > header");
@@ -269,16 +270,12 @@
     box.innerHTML = `<div>
         <h2>${esc(W("h1"))}</h2>
         <p>${esc(W("intro"))}</p>
-        <ul>${["c1t", "c2t", "c3t"].map(k => `<li>${esc(W(k))}</li>`).join("")}</ul>
-        <p class="klc-biz-price"><b>$29${esc(W("perMonth"))}</b> · ${esc(W("plansSub"))}</p>
+        <ul>${["c1t", "c2t", "c3t", "c4t", "c5t2"].map(k => `<li>${esc(W(k))}</li>`).join("")}</ul>
+        <p class="klc-biz-price">${esc(W("from"))} <b>$29${esc(W("perMonth"))}</b> · ${esc(W("phoneFrom"))} ${esc(W("plansSub"))}</p>
         <p class="klc-biz-offer">${esc(W("offerB"))}</p>
         <div class="klc-biz-act"><a href="https://learn.koachlearn.com/business/start?lang=${lang}">${esc(W("signUp"))}</a><a class="klc-alt" href="/kyro-for-business/#questions">${esc(W("faqH"))}</a></div>
       </div>
-      <div class="klc-biz-chat">
-        <small>${esc(W("exSub"))}</small>
-        <p class="q first">${esc(W("q1"))}</p><p class="a first">${esc(W("a1"))}</p>
-        <p class="q">${esc(W("q2"))}</p><p class="a">${esc(W("a2"))}</p>
-      </div>`;
+      <video class="klc-biz-video" controls playsinline preload="none" poster="/media/${lang}/kyro-business-poster.jpg" aria-label="${esc(W("h1"))}"><source src="/media/${lang}/kyro-business.mp4" type="video/mp4"><track kind="subtitles" srclang="${lang}" src="/media/${lang}/kyro-business.vtt" default></video>`;
     hero.parentNode.insertBefore(box, hero);
   }
 
