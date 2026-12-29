@@ -34,36 +34,36 @@
   // our own words: English here, the other languages from lang/<code>.js (built from build/lang/addon-<code>.json)
   const EN = {
    "nav_courses": "Courses",
-   "nav_about": "About Ron",
+   "nav_about": "About us",
    "band_title": "Browse every Koach Learn course",
-   "band_text": "332 courses, each in 10 languages (over 3,300 in all), each with Kyro, a tutor who talks with you in your language.",
+   "band_text": "332 courses, each in 10 languages (over 3,300 in all), each with Toni, an AI teacher who talks with you in your language.",
    "see_courses": "See the courses",
    "tagline": "No one should be left behind because no one showed them how.", // Ron's tagline, chosen 5 Dec 2026
    "video_title": "Learn the play. Win the game.",
-   "video_text": "See how Koach Learn works: a real skill, in your own language, one step at a time with Kyro.",
+   "video_text": "See how Koach Learn works: a real skill, in your own language, one step at a time with Toni.",
    "video_label": "Koach Learn introduction video, 66 seconds",
-   "talk_kyro": "Talk with Kyro",
-   "kyro_title": "Meet Kyro, your voice tutor",
-   "kyro_text": "Kyro is the tutor inside Koach Learn. You talk, Kyro listens and answers out loud, in your language. No typing needed.",
-   "kyro_video_label": "How Koach Learn works, and meet Kyro: a 68-second video with real Kyro screens",
-   "kyro_caption": "How it works, in 68 seconds, with real Kyro screens.",
+   "talk_kyro": "Talk to Toni",
+   "kyro_title": "Meet Toni, your AI teacher",
+   "kyro_text": "Toni is the teacher inside Koach Learn. You talk, Toni listens and answers out loud, in your language. She is an AI and can make mistakes.",
+   "kyro_video_label": "How Koach Learn works, and meet Toni: a 68-second video with real Koach Learn screens",
+   "kyro_caption": "How it works, in 68 seconds, with real Koach Learn screens.",
    "card1_title": "Finds your course",
-   "card1_text": "Say what you want to learn, and Kyro finds the courses in your language.",
+   "card1_text": "Say what you want to learn, and find the courses in your language.",
    "card2_title": "Teaches step by step",
-   "card2_text": "Kyro walks you through each lesson, one small step at a time.",
+   "card2_text": "Toni takes you through each lesson, one small step at a time.",
    "card3_title": "Explains it again, simpler",
-   "card3_text": "Say \"explain it more simply\", or \"show it in English\", and Kyro does.",
+   "card3_text": "When you do not understand, tap “Ask a question”.",
    "card4_title": "Checks what you learned",
-   "card4_text": "Kyro asks you questions as you go, so you are ready for the test and your certificate.",
+   "card4_text": "Toni asks you quick questions, so you are ready for the test and your certificate.",
    "card5_title": "Remembers your place",
-   "card5_text": "Say \"continue my course\" any time, and Kyro picks up where you stopped.",
+   "card5_text": "You can stop and come back. You start again at the same lesson.",
    "card6_title": "Speaks 10 languages",
    "card6_text": "English, Spanish, French, Portuguese, Arabic, Swahili, Hausa, Yoruba, Igbo and Amharic.",
    "try_saying": "Try saying:",
    "try_1": "Find me a course on farming.",
    "try_then": "Then:",
    "try_2": "Help me study number 1.",
-   "talk_kyro_now": "Talk with Kyro now",
+   "talk_kyro_now": "Talk to Toni",
    "for_orgs": "For organizations"
   };
   const T = key => ((window.KL_ADDON_TEXT && window.KL_ADDON_TEXT[state.lang]) || {})[key] || EN[key];
@@ -152,6 +152,7 @@
   .klc-video-act a.klc-alt{background:transparent;color:#c81e1e;border:2px solid #c81e1e}
   .klc-kyro-box{margin-top:44px;padding:30px 26px;background:#fdf8ee;border:1px solid #e7e1d4;border-radius:18px;text-align:left}
   .klc-kyro-box h2{text-align:center}
+  .klc-toni{display:block;width:160px;height:160px;margin:0 auto 14px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:5px solid #c81e1e;background:#d9d3cb}
   .klc-kyro-box>p{text-align:center;max-width:720px;margin-left:auto;margin-right:auto}
   .klc-kyro-box video{margin:8px auto 6px;max-width:860px}
   .klc-kyro-box .klc-kyro-cap{font-size:14px;margin:0 auto 22px}
@@ -238,11 +239,11 @@
     // (2 December 2026) both videos come in the reader's language: its narrator, its words on screen, and subtitles of what is said (media/<lang>/, built in KoachLearn-Promo-Video\languages)
     const film = (name, label) => {
       const dir = `/media/${state.lang}/`, langName = ((LANGS().find(l => l.code === state.lang) || {}).name) || state.lang;
-      return `<video controls playsinline preload="none" poster="${dir}${name}-poster.jpg" aria-label="${esc(label)}">
-          <source src="${dir}${name}.mp4" type="video/mp4"><track kind="subtitles" srclang="${state.lang}" label="${esc(langName)}" src="${dir}${name}.vtt" default></video>`;
+      return `<video controls playsinline preload="none" poster="${dir}${name}-poster.jpg?v=2" aria-label="${esc(label)}">
+          <source src="${dir}${name}.mp4?v=2" type="video/mp4"><track kind="subtitles" srclang="${state.lang}" label="${esc(langName)}" src="${dir}${name}.vtt?v=2" default></video>`;
     };
     // each language's videos have their own length (the words take longer to say in some): the "66 seconds" / "68 seconds" in the words is that language's
-    const SECONDS = { en: [70, 72], es: [74, 84], fr: [71, 80], pt: [74, 88], ar: [76, 100], sw: [74, 83], ha: [77, 84], yo: [81, 92], ig: [79, 95], am: [70, 72] }[state.lang] || [70, 72];
+    const SECONDS = { en: [70, 83], es: [74, 93], fr: [71, 93], pt: [74, 94], ar: [76, 97], sw: [74, 100], ha: [77, 76], yo: [80, 80], ig: [79, 84], am: [70, 104] }[state.lang] || [70, 83];
     const timed = (key, from, n) => T(key).replace(String(from), String(n));
     box.innerHTML = `<p class="klc-tagline">${esc(T("tagline"))}</p>
       <h2>${esc(T("video_title"))}</h2>
@@ -250,6 +251,7 @@
       ${film("koachlearn-intro", timed("video_label", 66, SECONDS[0]))}
       <div class="klc-video-act"><a href="${CATALOGUE}#lang=${state.lang}">${esc(T("see_courses"))}</a><a class="klc-alt" href="#ask" data-ask="">${esc(askWord())}</a></div>
       <div class="klc-kyro-box" id="meet-kyro">
+        <img class="klc-toni" src="/media/toni.webp" alt="Toni" width="160" height="160">
         <h2>${esc(T("kyro_title"))}</h2>
         <p>${esc(T("kyro_text"))}</p>
         ${film("koachlearn-how-it-works", timed("kyro_video_label", 68, SECONDS[1]))}
@@ -285,7 +287,7 @@
   // the website's "Catalog" links, found by where they go (their word changes with the language: "Catálogo", "Katalogi" ...)
   const catalogLinks = () => [...document.querySelectorAll("#root a")].filter(a => /^\/catalog\/?$/.test(new URL(a.href, location.href).pathname) && !a.closest("[data-klc-nav]") && !a.closest("footer"));
   function renderMenu() {
-    const labels = [[T("nav_courses"), `${CATALOGUE}#lang=${state.lang}`], [pricesWord(state.lang), `${CATALOGUE}prices.html#lang=${state.lang}`], ...(ABOUT_LIVE ? [[T("nav_about"), "/about/"]] : [])];
+    const labels = [[T("nav_courses"), `${CATALOGUE}#lang=${state.lang}`], [pricesWord(state.lang), `${CATALOGUE}prices.html#lang=${state.lang}`], ["Kyro for Business", "/kyro-for-business/"], ...(ABOUT_LIVE ? [[T("nav_about"), "/about/"]] : [])];
     // already added: keep their words and addresses in the reader's language
     for (const item of document.querySelectorAll("[data-klc-nav]")) {
       const a = item.tagName === "A" ? item : item.querySelector("a"); const n = Number(item.getAttribute("data-klc-nav"));
