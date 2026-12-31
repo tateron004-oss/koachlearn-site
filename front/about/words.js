@@ -1,6 +1,7 @@
 // The About page's words in the site's other nine languages (27 December 2026). English is the page itself. Machine-drafted, like the rest of the site's translations.
 window.ABOUT_WORDS = {
 es: {
+cText:"Pueden participar tres organizaciones. Reserva tu lugar a más tardar el 15 de enero. Empezamos el 18 de enero.", cBtn:"Reservar un lugar",
 navHome:"Inicio", navCourses:"Cursos", navPrices:"Precios", navAsk:"Haz una pregunta",
 founders:"Conoce a los fundadores", founder:"Fundador", founderF:"Fundadora",
 ronTag:"Entrenador de corazón, maestro de profesión, constructor por instinto.", ronLinkedIn:"Ron en LinkedIn", emailRon:"Escribir a Ron",
@@ -45,6 +46,7 @@ mbTitle:"Escribir a Ron", mbGmail:"Escribir en Gmail", mbApp:"Usar mi aplicació
 copied:"Copiado:", address:"Nuestra dirección:"
 },
 fr: {
+cText:"Trois organisations peuvent participer. Réservez votre place au plus tard le 15 janvier. Coup d'envoi le 18 janvier.", cBtn:"Réserver une place",
 navHome:"Accueil", navCourses:"Cours", navPrices:"Prix", navAsk:"Posez une question",
 founders:"Découvrez les fondateurs", founder:"Fondateur", founderF:"Fondatrice",
 ronTag:"Coach dans l'âme, enseignant de métier, bâtisseur d'instinct.", ronLinkedIn:"Ron sur LinkedIn", emailRon:"Écrire à Ron",
@@ -89,6 +91,7 @@ mbTitle:"Écrire à Ron", mbGmail:"Écrire dans Gmail", mbApp:"Utiliser mon appl
 copied:"Copié :", address:"Notre adresse :"
 },
 pt: {
+cText:"Três organizações podem participar. Garanta sua vaga até 15 de janeiro. Começamos em 18 de janeiro.", cBtn:"Garantir uma vaga",
 navHome:"Início", navCourses:"Cursos", navPrices:"Preços", navAsk:"Faça uma pergunta",
 founders:"Conheça os fundadores", founder:"Fundador", founderF:"Fundadora",
 ronTag:"Treinador de coração, professor de profissão, construtor por instinto.", ronLinkedIn:"Ron no LinkedIn", emailRon:"Escrever ao Ron",
@@ -133,6 +136,7 @@ mbTitle:"Escrever ao Ron", mbGmail:"Escrever no Gmail", mbApp:"Usar meu aplicati
 copied:"Copiado:", address:"Nosso endereço:"
 },
 ar: {
+cText:"يمكن لثلاث منظمات المشاركة. احجز مكانك في موعد أقصاه 15 يناير. نبدأ في 18 يناير.", cBtn:"احجز مكانًا",
 navHome:"الرئيسية", navCourses:"الدورات", navPrices:"الأسعار", navAsk:"اطرح سؤالاً",
 founders:"تعرّف على المؤسسين", founder:"المؤسس", founderF:"المؤسِّسة",
 ronTag:"مدرّب بالفطرة، ومعلّم بالمهنة، وبانٍ بالغريزة.", ronLinkedIn:"رون على لينكدإن", emailRon:"راسل رون",
@@ -177,6 +181,7 @@ mbTitle:"اكتب إلى رون", mbGmail:"اكتب في Gmail", mbApp:"استخ
 copied:"تم النسخ:", address:"عنواننا:"
 },
 sw: {
+cText:"Mashirika matatu yanaweza kujiunga. Hifadhi nafasi yako ifikapo 15 Januari. Tunaanza 18 Januari.", cBtn:"Hifadhi nafasi",
 navHome:"Nyumbani", navCourses:"Kozi", navPrices:"Bei", navAsk:"Uliza swali",
 founders:"Kutana na waanzilishi", founder:"Mwanzilishi", founderF:"Mwanzilishi",
 ronTag:"Kocha moyoni, mwalimu kitaaluma, mjenzi kwa asili.", ronLinkedIn:"Ron kwenye LinkedIn", emailRon:"Mwandikie Ron",
@@ -221,6 +226,7 @@ mbTitle:"Mwandikie Ron", mbGmail:"Andika kwenye Gmail", mbApp:"Tumia programu ya
 copied:"Imenakiliwa:", address:"Anwani yetu:"
 },
 ha: {
+cText:"Ƙungiyoyi uku za su iya shiga. Ku kama wurinku zuwa 15 ga Janairu. Za mu fara 18 ga Janairu.", cBtn:"Ku kama wuri",
 navHome:"Gida", navCourses:"Kwasa-kwasai", navPrices:"Farashi", navAsk:"Yi tambaya",
 founders:"Ku san waɗanda suka kafa", founder:"Wanda ya kafa", founderF:"Wadda ta kafa",
 ronTag:"Koci a zuciya, malami a sana'a, mai gini bisa ɗabi'a.", ronLinkedIn:"Ron a LinkedIn", emailRon:"Rubuta wa Ron",
@@ -265,6 +271,7 @@ mbTitle:"Rubuta wa Ron", mbGmail:"Rubuta a Gmail", mbApp:"Yi amfani da manhajar 
 copied:"An kwafa:", address:"Adireshinmu:"
 },
 yo: {
+cText:"Àjọ mẹ́ta lè darapọ̀. Gba àyè rẹ kí ó tó kọjá 15 oṣù Kínní. A ó bẹ̀rẹ̀ ní 18 oṣù Kínní.", cBtn:"Gba àyè kan",
 navHome:"Ilé", navCourses:"Àwọn ẹ̀kọ́", navPrices:"Iye owó", navAsk:"Béèrè ìbéèrè",
 founders:"Mọ àwọn olùdásílẹ̀", founder:"Olùdásílẹ̀", founderF:"Olùdásílẹ̀",
 ronTag:"Olùkọ́ni nínú ọkàn, olùkọ́ nípa iṣẹ́, akọ́lé nípa ẹ̀dá.", ronLinkedIn:"Ron lórí LinkedIn", emailRon:"Kọ̀wé sí Ron",
@@ -309,6 +316,7 @@ mbTitle:"Kọ̀wé sí Ron", mbGmail:"Kọ ọ́ ní Gmail", mbApp:"Lo ètò ìm
 copied:"A ti dà á kọ:", address:"Àdírẹ́sì wa:"
 },
 ig: {
+cText:"Òtù atọ nwere ike isonye. Debe ohere gị tupu 15 Jenụwarị agafee. Anyị ga-amalite 18 Jenụwarị.", cBtn:"Debe ohere",
 navHome:"Ụlọ", navCourses:"Ọmụmụ ihe", navPrices:"Ọnụahịa", navAsk:"Jụọ ajụjụ",
 founders:"Zute ndị malitere ya", founder:"Onye malitere ya", founderF:"Onye malitere ya",
 ronTag:"Onye nkuzi n'obi, onye nkụzi n'ọrụ, onye na-ewu ihe site n'okike.", ronLinkedIn:"Ron na LinkedIn", emailRon:"Degara Ron ozi",
@@ -353,6 +361,7 @@ mbTitle:"Degara Ron ozi", mbGmail:"Dee na Gmail", mbApp:"Jiri ngwa email m", mbC
 copied:"E detuola ya:", address:"Adreesị anyị:"
 },
 am: {
+cText:"ሦስት ድርጅቶች መሳተፍ ይችላሉ። ቦታዎን እስከ ጃንዩወሪ 15 ይያዙ። ጃንዩወሪ 18 እንጀምራለን።", cBtn:"ቦታ ይያዙ",
 navHome:"መነሻ", navCourses:"ኮርሶች", navPrices:"ዋጋዎች", navAsk:"ጥያቄ ይጠይቁ",
 founders:"መሥራቾቹን ይተዋወቁ", founder:"መሥራች", founderF:"መሥራች",
 ronTag:"በልቡ አሰልጣኝ፣ በሙያው መምህር፣ በተፈጥሮው ገንቢ።", ronLinkedIn:"ሮን በLinkedIn", emailRon:"ለሮን ኢሜይል ይላኩ",
